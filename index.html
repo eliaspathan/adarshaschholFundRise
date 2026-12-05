@@ -717,10 +717,7 @@
                     </div>
                 </div>
 
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <button type="button" onclick="resetDemoData()" data-i18n="resetDemoBtn" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
-                        ডেমো তথ্য রিসেট করুন
-                    </button>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="closeEditModal()" data-i18n="cancelBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">বাতিল</button>
                         <button type="submit" data-i18n="saveChangesBtn" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-fb-blue hover:bg-fb-dark shadow-sm cursor-pointer">পরিবর্তন সংরক্ষণ করুন</button>
@@ -791,7 +788,6 @@
             doc,
             setDoc,
             updateDoc,
-            deleteDoc,
             onSnapshot,
             collection,
             getDocs
@@ -932,7 +928,6 @@
                 editPaypalLinkLabel: "PayPal.Me লিংক (ঐচ্ছিক সরাসরি চেকআউট)",
                 editVenmoLabel: "Venmo আইডি (আমেরিকা)",
                 editWiseLabel: "Wise লিংক / ট্যাগ",
-                resetDemoBtn: "ডেমো তথ্য রিসেট করুন",
                 cancelBtn: "বাতিল",
                 saveChangesBtn: "পরিবর্তন সংরক্ষণ করুন",
                 methods: {
@@ -1097,7 +1092,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 editPaypalLinkLabel: "PayPal.Me Link (Optional Direct Checkout)",
                 editVenmoLabel: "Venmo Handle (USA)",
                 editWiseLabel: "Wise Link / Tag (Multi-Currency to BDT)",
-                resetDemoBtn: "Reset Demo Data",
                 cancelBtn: "Cancel",
                 saveChangesBtn: "Save Changes",
                 methods: {
@@ -1398,6 +1392,23 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             }
         }
 
+        function normalizeRealDonations(donations) {
+            if (!Array.isArray(donations)) return [];
+            return donations.filter(donation => {
+                if (!donation || typeof donation !== "object") return false;
+                if (donation.isDemo || donation.demo || donation.sample || donation.isStatic) return false;
+                const source = [
+                    donation.id,
+                    donation.name,
+                    donation.nameBn,
+                    donation.nameEn,
+                    donation.method
+                ].filter(Boolean).join(" ").toLowerCase();
+                if (/(?:^|[_\s-])demo(?:[_\s-]|$)|\bsample\b|\bmock\b/.test(source)) return false;
+                return Number(donation.amount) > 0;
+            });
+        }
+
         // --- Google Sheets Backend Helpers ---
         async function fetchFromGoogleSheets(isInitial = false) {
             if (!GOOGLE_SHEET_WEBAPP_URL) return false;
@@ -1406,7 +1417,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 const data = await res.json();
                 if (data && data.status === "ok") {
                     if (Array.isArray(data.donations)) {
-                        state.donations = data.donations;
+                        state.donations = normalizeRealDonations(data.donations);
                     }
                     if (data.rates) {
                         state.rates = { ...DEFAULT_RATES, ...data.rates };
@@ -1524,7 +1535,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     snapshot.forEach((docSnap) => {
                         liveDonations.push({ id: docSnap.id, ...docSnap.data() });
                     });
-                    state.donations = liveDonations;
+                    state.donations = normalizeRealDonations(liveDonations);
                     renderProgress();
                     renderDonorFeed();
                     updateSyncStatus("firebase");
@@ -2552,47 +2563,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             }
         }
 
-        async function resetDemoData() {
-            const currentLang = state.language || "bn";
-            const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
-
-            try {
-                if (backendMode === "firebase" && db && currentUser) {
-                    const campaignDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_campaign", "main");
-                    const donationsColRef = collection(db, "artifacts", appId, "public", "data", "adarsha95_donations");
-
-                    const existingSnap = await getDocs(donationsColRef);
-                    for (const d of existingSnap.docs) {
-                        await deleteDoc(doc(donationsColRef, d.id));
-                    }
-
-                    await setDoc(campaignDocRef, {
-                        rates: fresh.rates,
-                        campaign: fresh.campaign
-                    });
-
-                    for (const seedDonor of fresh.donations) {
-                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
-                    }
-                } else {
-                    state = fresh;
-                    state.language = currentLang;
-                    renderAll();
-                }
-
-                document.getElementById("header-currency-select").value = state.displayCurrency;
-                closeEditModal();
-                showToast(
-                    currentLang === "bn"
-                        ? "ডেমো ক্যাম্পেইন তথ্য পুনরুদ্ধার করা হয়েছে।"
-                        : "Demo multi-currency campaign restored.",
-                    "info"
-                );
-            } catch (err) {
-                console.error("Failed to reset demo data:", err);
-            }
-        }
-
         // --- Share to Facebook Group Modal ---
         function openShareModal() {
             const c = state.campaign;
@@ -3041,7 +3011,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             openEditModal,
             closeEditModal,
             saveCampaignSettings,
-            resetDemoData,
             openShareModal,
             closeShareModal,
             copyFacebookPost,
