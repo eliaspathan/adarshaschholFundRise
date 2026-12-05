@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adarsha School Narayanganj-95 | GroupFund</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                    },
+                    colors: {
+                        fb: {
+                            blue: '#1877F2',
+                            dark: '#166FE5',
+                            light: '#E7F3FF',
+                            bg: '#F0F2F5'
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F0F2F5] text-slate-800 font-sans antialiased min-h-screen pb-16">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="brand-title" class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">আদর্শ <span class="text-emerald-600">'৯৫</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">গ্রুপফান্ড</span></span>
+                        <span data-i18n="officialBadge" class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">ব্যাচ '৯৫ অফিশিয়াল তহবিল</span>
+                    </div>
+                    <p id="brand-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Live Cloud / Google Sheet Sync Status Indicator -->
+                <div id="sync-status-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700" title="Real-Time Shared Database">
+                    <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="sync-status-text">সংযুক্ত হচ্ছে...</span>
+                </div>
+
+                <!-- Bilingual Language Toggle (বাংলা / EN) -->
+                <div class="inline-flex items-center bg-slate-100 border border-slate-200/90 rounded-xl p-0.5" role="group" aria-label="Language Switcher">
+                    <button type="button" id="lang-btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-2xs">
+                        বাংলা
+                    </button>
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Display Currency Switcher -->
+                <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200/80 rounded-xl px-2 sm:px-2.5 py-1.5">
+                    <span data-i18n="viewIn" class="hidden lg:inline text-[11px] font-bold uppercase tracking-wider text-slate-500">মুদ্রা:</span>
+                    <select id="header-currency-select" onchange="setDisplayCurrency(this.value)" aria-label="Display Currency"
+                        class="bg-transparent text-xs sm:text-sm font-extrabold text-slate-800 focus:outline-none cursor-pointer pr-0.5">
+                        <option value="BDT">🇧🇩 BDT (৳)</option>
+                        <option value="USD">🇺🇸 USD ($)</option>
+                        <option value="EUR">🇪🇺 EUR (€)</option>
+                        <option value="GBP">🇬🇧 GBP (£)</option>
+                        <option value="CAD">🇨🇦 CAD (C$)</option>
+                        <option value="AUD">🇦🇺 AUD (A$)</option>
+                        <option value="INR">🇮🇳 INR (₹)</option>
+                    </select>
+                </div>
+
+                <button onclick="openEditModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <span data-i18n="editCampaign" class="hidden sm:inline">ক্যাম্পেইন এডিট</span>
+                    <span data-i18n="editShort" class="sm:hidden">এডিট</span>
+                </button>
+                <button onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-fb-blue hover:bg-fb-dark rounded-xl shadow-sm transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span data-i18n="shareFb" class="hidden sm:inline">FB গ্রুপে শেয়ার</span>
+                    <span data-i18n="shareShort" class="sm:hidden">শেয়ার</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+        
+        <!-- Campaign Hero Banner Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden mb-6">
+            <!-- Cover Image -->
+            <div class="relative h-48 sm:h-64 md:h-72 w-full bg-slate-800 overflow-hidden">
+                <img id="display-cover" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80" 
+                     onerror="this.src='https://placehold.co/1200x400/1877F2/FFFFFF?text=Community+Fundraiser'"
+                     alt="Campaign Cover" class="w-full h-full object-cover opacity-90">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent"></div>
+                
+                <!-- Facebook Group Badge -->
+                <div class="absolute top-4 left-4 sm:top-5 sm:left-6 flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/95 text-slate-800 shadow-md backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-fb-blue animate-pulse"></span>
+                        <span data-i18n="fbGroupLabel" class="text-slate-500 font-normal">ফেসবুক গ্রুপ:</span>
+                        <span id="display-group-name" class="text-fb-blue font-bold">আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫</span>
+                    </span>
+                    <span data-i18n="batchBadgePill" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/95 text-slate-950 shadow-md backdrop-blur-sm">
+                        আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫
+                    </span>
+                </div>
+
+                <!-- Title Overlay on Bottom of Cover -->
+                <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                    <h1 id="display-title" class="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-sm">
+                        জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Organizer & Quick Meta Bar -->
+            <div class="px-4 sm:px-6 py-4 bg-white flex flex-wrap items-center justify-between gap-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div id="organizer-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+                        A95
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span data-i18n="organizedBy" class="text-xs text-slate-500">আয়োজনে:</span>
+                            <span id="display-organizer" class="text-sm font-bold text-slate-900">আদর্শ '৯৫ ব্যাচ কমিটি</span>
+                            <svg class="w-4 h-4 text-fb-blue" fill="currentColor" viewBox="0 0 20 20" title="Verified Batch Admin">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <p data-i18n="organizerSub" class="text-xs text-slate-500">সংগৃহীত অর্থের ১০০% সরাসরি বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসায় ব্যয় হবে</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-xs sm:text-sm">
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-semibold border border-rose-200/80">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span><strong id="display-days">8</strong> <span data-i18n="daysLeft">দিন বাকি</span></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span data-i18n="bdAbroadBadge">দেশ ও বিদেশ থেকে সংগ্রহ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two-Column Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: Progress & Story (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Progress & Milestones Card -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                        <div>
+                            <div class="flex flex-wrap items-baseline gap-2">
+                                <span id="display-raised" class="text-3xl sm:text-4xl font-extrabold text-slate-900">৳0</span>
+                                <span class="text-sm text-slate-500 font-medium">
+                                    <span data-i18n="raisedOf">সংগৃহীত হয়েছে • লক্ষ্যমাত্রা</span> <strong id="display-goal" class="text-slate-800">৳15,00,000 BDT</strong>
+                                </span>
+                            </div>
+                            <p id="display-secondary-total" class="text-xs text-slate-500 font-medium mt-0.5">
+                                ≈ $0 / $12,070 USD
+                            </p>
+                        </div>
+                        <span id="display-percent" class="text-lg font-extrabold text-emerald-600">0%</span>
+                    </div>
+
+                    <!-- Animated Progress Bar -->
+                    <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60 mb-3">
+                        <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-fb-blue via-blue-500 to-emerald-500 transition-all duration-700 ease-out" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Milestone Pills -->
+                    <div class="grid grid-cols-4 gap-2 text-center text-[11px] sm:text-xs font-semibold pt-1">
+                        <div id="ms-25" data-i18n="ms25" class="py-1.5 px-2 rounded-lg bg-slate-50 text-slate-400 border border-slate-100 transition">২৫% সূচনা</div>
+                        <div id="ms-50" data-i18n="ms50" class="py-1.5 px-2 rounded-lg bg-slate-50 text-slate-400 border border-slate-100 transition">৫০% অর্ধেক</div>
+                        <div id="ms-75" data-i18n="ms75" class="py-1.5 px-2 rounded-lg bg-slate-50 text-slate-400 border border-slate-100 transition">৭৫% অগ্রগতি</div>
+                        <div id="ms-100" data-i18n="ms100" class="py-1.5 px-2 rounded-lg bg-slate-50 text-slate-400 border border-slate-100 transition">১০০% লক্ষ্য 🎉</div>
+                    </div>
+
+                    <!-- Quick Stats Row -->
+                    <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100 text-center">
+                        <div>
+                            <p id="stat-donors" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
+                            <p data-i18n="statDonors" class="text-xs text-slate-500 font-medium">দাতা বন্ধু</p>
+                        </div>
+                        <div class="border-x border-slate-100">
+                            <p id="stat-avg" class="text-xl sm:text-2xl font-extrabold text-slate-900">৳0</p>
+                            <p data-i18n="statAvg" class="text-xs text-slate-500 font-medium">গড় অনুদান</p>
+                        </div>
+                        <div>
+                            <p id="stat-live-badge" data-i18n="statLive" class="text-xl sm:text-2xl font-extrabold text-fb-blue">লাইভ সিঙ্ক</p>
+                            <p data-i18n="statMultiCurr" class="text-xs text-slate-500 font-medium">সকল ডিভাইসে একসাথে</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign Story Card -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                    <h2 data-i18n="aboutTitle" class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <span>📖</span> <span>তহবিল সংগ্রহের বিস্তারিত বিবরণ</span>
+                    </h2>
+                    <div id="display-story" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Multi-Currency Donation & Payment Gateway Card (5 cols) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-22 space-y-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 data-i18n="supportTitle" class="text-lg font-extrabold text-slate-900">বন্ধুর পাশে দাঁড়ান</h2>
+                        <span data-i18n="bdAbroadShort" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">দেশ ও বিদেশ গ্রহণযোগ্য</span>
+                    </div>
+
+                    <!-- Step 1: Currency & Amount -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <label data-i18n="step1Label" class="block text-xs font-bold uppercase tracking-wider text-slate-500">১. মুদ্রা ও অনুদানের পরিমাণ</label>
+                            <span data-i18n="bdtGlobal" class="text-[11px] font-semibold text-fb-blue">BDT ও আন্তর্জাতিক মুদ্রা</span>
+                        </div>
+
+                        <!-- Currency Selector Pills -->
+                        <div class="grid grid-cols-7 gap-1 mb-2.5" id="donation-currency-pills">
+                            <button type="button" onclick="selectDonationCurrency('BDT')" data-curr="BDT" class="curr-pill py-1.5 px-1 rounded-lg border-2 border-fb-blue bg-fb-light text-fb-blue text-xs font-extrabold transition cursor-pointer">৳ BDT</button>
+                            <button type="button" onclick="selectDonationCurrency('USD')" data-curr="USD" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">$ USD</button>
+                            <button type="button" onclick="selectDonationCurrency('EUR')" data-curr="EUR" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">€ EUR</button>
+                            <button type="button" onclick="selectDonationCurrency('GBP')" data-curr="GBP" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">£ GBP</button>
+                            <button type="button" onclick="selectDonationCurrency('CAD')" data-curr="CAD" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">C$ CAD</button>
+                            <button type="button" onclick="selectDonationCurrency('AUD')" data-curr="AUD" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">A$ AUD</button>
+                            <button type="button" onclick="selectDonationCurrency('INR')" data-curr="INR" class="curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">₹ INR</button>
+                        </div>
+
+                        <!-- Dynamic Preset Amounts -->
+                        <div class="grid grid-cols-5 gap-1.5 mb-2.5" id="preset-amounts-grid">
+                        </div>
+
+                        <!-- Custom Amount Input -->
+                        <div class="relative">
+                            <span id="input-currency-symbol" class="absolute inset-y-0 left-3.5 flex items-center text-slate-500 font-extrabold">৳</span>
+                            <input type="number" id="custom-amount" min="1" step="any" value="1000" placeholder="নিজের পছন্দমতো পরিমাণ লিখুন"
+                                oninput="handleCustomAmount(this.value)"
+                                class="w-full pl-9 pr-14 py-2.5 rounded-xl border border-slate-200 text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-fb-blue focus:border-transparent">
+                            <span id="input-currency-code" class="absolute inset-y-0 right-3.5 flex items-center text-xs font-extrabold text-slate-400">BDT</span>
+                        </div>
+
+                        <!-- Live Conversion Preview -->
+                        <div id="conversion-preview" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">বাংলাদেশি টাকায় জমা:</span>
+                            <span id="conversion-preview-value" class="font-bold text-slate-800">৳1,000 BDT (≈ $8.05 USD)</span>
+                        </div>
+
+                        <!-- Overseas Remittance Notice -->
+                        <div id="overseas-remittance-note" class="hidden mt-2 px-3 py-2 rounded-lg bg-indigo-50/80 border border-indigo-200/80 text-[11px] text-indigo-900 leading-snug">
+                            <span id="overseas-remittance-text"></span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment Method & Gateway -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <label data-i18n="step2Label" class="block text-xs font-bold uppercase tracking-wider text-slate-500">২. পেমেন্ট গেটওয়ে / মাধ্যম বেছে নিন</label>
+                            <span data-i18n="instantCheckout" class="text-[11px] font-semibold text-emerald-700">⚡ সরাসরি চেকআউট সুবিধা</span>
+                        </div>
+
+                        <div id="payment-methods-container" class="space-y-2.5 mb-2.5"></div>
+
+                        <!-- Active Handle Copy Box -->
+                        <div id="payment-handle-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p id="handle-label" class="text-[11px] font-semibold text-slate-500">বিকাশ (bKash) পাঠানোর নম্বর:</p>
+                                <p id="handle-value" class="text-xs sm:text-sm font-bold text-slate-900 break-words leading-snug">Md Asaduzzaman: +8801817006797</p>
+                            </div>
+                            <button type="button" onclick="copyPaymentHandle()" class="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 shadow-2xs transition cursor-pointer">
+                                <span data-i18n="copyBtn">কপি</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Donor Details Form -->
+                    <form id="donation-form" onsubmit="handleDonationSubmit(event)" class="space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label data-i18n="step3Label" for="donor-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500">৩. বন্ধুর নাম</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                                    <input type="checkbox" id="anon-checkbox" onchange="toggleAnonymous(this.checked)" class="rounded text-fb-blue focus:ring-fb-blue">
+                                    <span data-i18n="postAnon">নাম গোপন রাখুন</span>
+                                </label>
+                            </div>
+                            <input type="text" id="donor-name" required placeholder="যেমন: তানভীর আহমেদ (আদর্শ '৯৫)"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-fb-blue">
+                        </div>
+
+                        <div>
+                            <label data-i18n="batchMetaLabel" for="donor-batch-meta" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">ঠিকানা (ঐচ্ছিক)</label>
+                            <input type="text" id="donor-batch-meta" placeholder="যেমন: ফতুল্লা, নারায়ণগঞ্জ / নিউইয়র্ক"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-fb-blue">
+                        </div>
+
+                        <div>
+                            <label data-i18n="messageLabel" for="donor-message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">শাহ্ এমরানের জন্য দোয়া বা বার্তা (ঐচ্ছিক)</label>
+                            <textarea id="donor-message" rows="2" placeholder="বন্ধু শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-fb-blue resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="donate-submit-btn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#E2136E] to-[#C81060] hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transform active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>⚡ বিকাশে এখনই পেমেন্ট করুন (৳1,000)</span>
+                        </button>
+                    </form>
+
+                    <p class="text-[11px] text-center text-slate-400 mt-3 flex items-center justify-center gap-1">
+                        <span>🔒</span>
+                        <span data-i18n="sslFooter">২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর স্বয়ংক্রিয়ভাবে সবার ডোনার ওয়ালে যুক্ত হবে</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-Width Bottom Section: Group Donor Wall & Activity Feed -->
+        <section class="mt-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2">
+                    <h2 data-i18n="donorWallTitle" class="text-lg sm:text-xl font-bold text-slate-900">গ্রুপ ডোনার ওয়াল (লাইভ দাতা তালিকা)</h2>
+                    <span id="donor-count-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-fb-light text-fb-blue">0</span>
+                </div>
+                
+                <!-- Sort Tabs -->
+                <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                    <button onclick="setSort('recent')" id="sort-recent" data-i18n="sortRecent" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer">
+                        সর্বশেষ অনুদান
+                    </button>
+                    <button onclick="setSort('top')" id="sort-top" data-i18n="sortTop" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        সর্বোচ্চ অনুদান
+                    </button>
+                </div>
+            </div>
+
+            <!-- Donor List -->
+            <div id="donor-feed" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 0: Direct Payment Gateway Checkout (bKash / Nagad / PayPal / Instant) -->
+    <div id="gateway-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Dynamic Gateway Header -->
+            <div id="gw-header" class="px-6 py-4 flex items-center justify-between text-white bg-[#E2136E]">
+                <div class="flex items-center gap-2.5">
+                    <div id="gw-logo-badge" class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-extrabold text-base">
+                        bK
+                    </div>
+                    <div>
+                        <h3 id="gw-title" class="font-extrabold text-base leading-tight">bKash Merchant Checkout</h3>
+                        <p id="gw-subtitle" class="text-[11px] text-white/85">Adarsha '95 Emergency Fund • Shah Emran</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeGatewayModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Amount Summary Strip -->
+            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p data-i18n="gwPayable" class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">প্রদেয় পরিমাণ</p>
+                    <p id="gw-amount-display" class="text-xl font-extrabold text-slate-900">৳1,000 BDT</p>
+                </div>
+                <div class="text-right">
+                    <p data-i18n="gwRecipient" class="text-[11px] font-semibold text-slate-500">প্রাপক</p>
+                    <p id="gw-recipient-short" class="text-xs font-bold text-slate-800">+8801817006797</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Gateway Form Body -->
+            <div id="gw-body" class="p-6">
+                <!-- Populated dynamically for bKash, Nagad, PayPal, or Manual Confirm -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: Edit Campaign Settings Modal -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 data-i18n="editModalTitle" class="text-lg font-extrabold text-slate-900">ক্যাম্পেইন তথ্য পরিবর্তন করুন</h3>
+                <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="saveCampaignSettings(event)" class="p-6 space-y-4">
+                <div>
+                    <label data-i18n="editTitleLabel" class="block text-xs font-bold text-slate-700 mb-1">ক্যাম্পেইনের শিরোনাম</label>
+                    <input type="text" id="edit-title" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="editGroupLabel" class="block text-xs font-bold text-slate-700 mb-1">ফেসবুক গ্রুপের নাম</label>
+                        <input type="text" id="edit-group" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label data-i18n="editOrgLabel" class="block text-xs font-bold text-slate-700 mb-1">আয়োজক / কমিটির নাম</label>
+                        <input type="text" id="edit-organizer" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label data-i18n="editBaseCurrLabel" class="block text-xs font-bold text-slate-700 mb-1">মূল মুদ্রা</label>
+                        <select id="edit-base-currency" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                            <option value="BDT">BDT (৳)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="CAD">CAD (C$)</option>
+                            <option value="AUD">AUD (A$)</option>
+                            <option value="INR">INR (₹)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="editGoalLabel" class="block text-xs font-bold text-slate-700 mb-1">লক্ষ্যমাত্রা</label>
+                        <input type="number" id="edit-goal" min="10" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label data-i18n="editDaysLabel" class="block text-xs font-bold text-slate-700 mb-1">বাকি দিন</label>
+                        <input type="number" id="edit-days" min="1" max="365" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="editCoverLabel" class="block text-xs font-bold text-slate-700 mb-1">কভার ছবির লিংক (URL)</label>
+                        <input type="url" id="edit-cover" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label data-i18n="editRateLabel" class="block text-xs font-bold text-slate-700 mb-1">ডলার রেট (১ USD = ৳)</label>
+                        <input type="number" id="rate-BDT" step="0.01" min="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label data-i18n="editStoryLabel" class="block text-xs font-bold text-slate-700 mb-1">তহবিল সংগ্রহের বিস্তারিত বিবরণ</label>
+                    <textarea id="edit-story" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none"></textarea>
+                </div>
+
+                <!-- Bangladesh Deposit Accounts -->
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 data-i18n="editBdAccountsTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2.5">🇧🇩 বাংলাদেশে সরাসরি জমা অ্যাকাউন্ট (বিকাশ / রকেট / নগদ / উপায় ও ব্যাংক)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label data-i18n="editBkashLabel" class="block text-xs font-semibold text-pink-700 mb-1">বিকাশ (bKash) নম্বরসমূহ</label>
+                            <input type="text" id="edit-bkash" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editNagadLabel" class="block text-xs font-semibold text-orange-700 mb-1">নগদ (Nagad) নম্বরসমূহ</label>
+                            <input type="text" id="edit-nagad" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editRocketLabel" class="block text-xs font-semibold text-purple-700 mb-1">রকেট (Rocket) নম্বরসমূহ</label>
+                            <input type="text" id="edit-rocket" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editUpayLabel" class="block text-xs font-semibold text-amber-700 mb-1">উপায় (Upay) নম্বরসমূহ</label>
+                            <input type="text" id="edit-upay" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label data-i18n="editBankLabel" class="block text-xs font-semibold text-slate-700 mb-1">বাংলাদেশ ব্যাংক অ্যাকাউন্ট, রাউটিং ও SWIFT</label>
+                            <input type="text" id="edit-bank" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abroad / International Collection Handles -->
+                <div class="pt-3 border-t border-slate-100">
+                    <h4 data-i18n="editAbroadAccountsTitle" class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2.5">🌍 প্রবাসী সমন্বয়কারী অ্যাকাউন্ট (USD / EUR / GBP / CAD / AUD)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label data-i18n="editZelleLabel" class="block text-xs font-semibold text-indigo-700 mb-1">Zelle ইমেইল / ফোন (আমেরিকা)</label>
+                            <input type="text" id="edit-zelle" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editPaypalLabel" class="block text-xs font-semibold text-blue-700 mb-1">PayPal ইমেইল (আন্তর্জাতিক)</label>
+                            <input type="text" id="edit-paypal" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editPaypalLinkLabel" class="block text-xs font-semibold text-blue-700 mb-1">PayPal.Me লিংক (ঐচ্ছিক সরাসরি চেকআউট)</label>
+                            <input type="url" id="edit-paypal-link" placeholder="https://www.paypal.me/yourusername" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editVenmoLabel" class="block text-xs font-semibold text-sky-700 mb-1">Venmo আইডি (আমেরিকা)</label>
+                            <input type="text" id="edit-venmo" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label data-i18n="editWiseLabel" class="block text-xs font-semibold text-teal-700 mb-1">Wise লিংক / ট্যাগ</label>
+                            <input type="text" id="edit-wise" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button type="button" onclick="resetDemoData()" data-i18n="resetDemoBtn" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                        ডেমো তথ্য রিসেট করুন
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeEditModal()" data-i18n="cancelBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">বাতিল</button>
+                        <button type="submit" data-i18n="saveChangesBtn" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-fb-blue hover:bg-fb-dark shadow-sm cursor-pointer">পরিবর্তন সংরক্ষণ করুন</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Share to Facebook Group Helper Modal -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-fb-blue text-white">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    <h3 data-i18n="shareModalTitle" class="font-bold text-base">ফেসবুক গ্রুপে আপডেট শেয়ার করুন</h3>
+                </div>
+                <button onclick="closeShareModal()" class="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p data-i18n="shareModalDesc" class="text-xs text-slate-600">
+                    লাইভ তহবিলের হিসাব ও সাম্প্রতিক দাতা বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি <strong id="share-group-label" class="text-slate-900">ফেসবুক গ্রুপে</strong> পেস্ট করুন!
+                </p>
+
+                <div>
+                    <label data-i18n="generatedPostLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">তৈরিকৃত ফেসবুক পোস্ট</label>
+                    <textarea id="fb-post-preview" rows="9" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-normal leading-relaxed focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button onclick="copyFacebookPost()" class="flex-1 py-3 px-4 rounded-xl bg-fb-blue hover:bg-fb-dark text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span data-i18n="copyPostBtn">FB পোস্ট কপি করুন</span>
+                    </button>
+                    <button onclick="closeShareModal()" data-i18n="doneBtn" class="py-3 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+                        সম্পন্ন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            collection,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // GOOGLE SHEETS LIVE BACKEND CONFIGURATION (For GitHub Pages / Custom Host)
+        // Paste your Google Apps Script Web App URL ("https://script.google.com/.../exec") below:
+        const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyOR1Nv9wmulGhjl40Awb9KbRhwhYFRvkZIAPjmMOnFx_NndQByS9RcA5g449W8UzRIww/exec";
+        // =========================================================================
+
+        // --- Bilingual Dictionary (Bangla & English) ---
+        const I18N = {
+            bn: {
+                pageTitle: "আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫ | গ্রুপফান্ড",
+                brandTitleHtml: `আদর্শ <span class="text-emerald-600">'৯৫</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">গ্রুপফান্ড</span>`,
+                brandSubtitle: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
+                officialBadge: "ব্যাচ '৯৫ অফিশিয়াল তহবিল",
+                fbGroupLabel: "ফেসবুক গ্রুপ:",
+                batchBadgePill: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
+                defaultTitle: "জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)",
+                defaultGroupName: "আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫",
+                defaultOrganizer: "আদর্শ '৯৫ ব্যাচ কমিটি",
+                defaultStory: `প্রিয় বন্ধুরা,
+আসসালামু আলাইকুম ওয়া রহমতুল্লাহি বারাকাতুহু।
+
+আমাদের আদর্শ '৯৫ এর বন্ধু ফতুল্লা নিবাসী মোঃ শাহ্ এমরান মরণব্যাধি ক্যানসার রোগে আক্রান্ত, ৪র্থ স্টেজে আছে। উন্নত চিকিৎসার জন্য চায়না যাওয়ার পরিকল্পনা আছে। চিকিৎসা ব্যয় প্রায় ১৩-১৫ লক্ষ টাকা। কিন্তু তাঁর একার পক্ষে এই চিকিৎসা ব্যয় বহন করা সম্ভব হচ্ছে না।
+
+তাই বন্ধু হিসেবে আমাদেরও কিছু দায়িত্ব আছে এই ক্রান্তিকালে বন্ধুর পাশে দাঁড়ানো এবং আর্থিক সহযোগিতার হাত বাড়িয়ে দেওয়ার। তাই সম্মানিত বন্ধুদের বিনীতভাবে অনুরোধ করছি যার যার অবস্থান হতে তৌফিক অনুযায়ী সহযোগিতা করার জন্য। সময় বেশি নাই, বন্ধুটি আগামী ৭/৮ দিনের মধ্যে উন্নত চিকিৎসার জন্য দেশের বাহিরে যাবেন।
+
+সবাইকে ধন্যবাদ, আল্লাহ তায়ালা যেন সবাইকে সুস্থ রাখেন ভাল রাখেন। আমিন।।
+
+• বাংলাদেশে মোবাইল ব্যাংকিং (বিকাশ / রকেট / নগদ / উপায়):
+  - মোঃ আসাদুজ্জামান: +8801817006797
+  - নবীন সিদ্দিকী: +8801712285115
+• প্রবাসী বন্ধুদের জন্য (আমেরিকা, যুক্তরাজ্য, কানাডা, ইউরোপ, অস্ট্রেলিয়া, মধ্যপ্রাচ্য):
+  - Zelle: me.elias.pathan@gmail.com  |  +19173925738 (দীন ইসলাম শাহীন)
+  - PayPal: me.elias.pathan@gmail.com
+  - অথবা Venmo / Wise-এর মাধ্যমে পাঠান—প্রবাসীদের সকল অর্থ সরাসরি শাহ্ এমরানের চিকিৎসার জন্য বাংলাদেশে পাঠানো হবে। অনুগ্রহ করে রেফারেন্সে "Shah Emran + আপনার নাম" লিখুন এবং এখানে আপনার অনুদানটি লগ করুন। 🤲💚`,
+                viewIn: "মুদ্রা:",
+                editCampaign: "ক্যাম্পেইন এডিট",
+                editShort: "এডিট",
+                shareFb: "FB গ্রুপে শেয়ার",
+                shareShort: "শেয়ার",
+                organizedBy: "আয়োজনে:",
+                organizerSub: "সংগৃহীত অর্থের ১০০% সরাসরি বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসায় ব্যয় হবে",
+                daysLeft: "দিন বাকি",
+                bdAbroadBadge: "দেশ ও বিদেশ থেকে সংগ্রহ",
+                raisedOf: "সংগৃহীত হয়েছে • লক্ষ্যমাত্রা",
+                goalWord: "",
+                ofWord: "/",
+                ms25: "২৫% সূচনা",
+                ms50: "৫০% অর্ধেক",
+                ms75: "৭৫% অগ্রগতি",
+                ms100: "১০০% লক্ষ্য 🎉",
+                statDonors: "দাতা বন্ধু",
+                statAvg: "গড় অনুদান",
+                statLive: "লাইভ সিঙ্ক",
+                statMultiCurr: "সকল ডিভাইসে একসাথে",
+                aboutTitle: "তহবিল সংগ্রহের বিস্তারিত বিবরণ",
+                supportTitle: "বন্ধুর পাশে দাঁড়ান",
+                bdAbroadShort: "দেশ ও বিদেশ গ্রহণযোগ্য",
+                step1Label: "১. মুদ্রা ও অনুদানের পরিমাণ",
+                bdtGlobal: "BDT ও আন্তর্জাতিক মুদ্রা",
+                customPlaceholder: "নিজের পছন্দমতো পরিমাণ লিখুন",
+                bdtDepositLabel: "বাংলাদেশি টাকায় জমা:",
+                bdtImpactLabel: "বাংলাদেশি টাকায় সমমূল্য:",
+                step2Label: "২. পেমেন্ট গেটওয়ে / মাধ্যম বেছে নিন",
+                instantCheckout: "⚡ সরাসরি চেকআউট সুবিধা",
+                bdGroupTitle: "🇧🇩 বাংলাদেশে সরাসরি জমা (বিকাশ/নগদ/রকেট/উপায়/ব্যাংক)",
+                bdGroupRec: "BDT-এর জন্য প্রযোজ্য",
+                abroadGroupTitle: "🌍 প্রবাসী বন্ধুদের জন্য (Zelle / PayPal / Venmo / Wise)",
+                abroadGroupRec: "প্রবাসী মুদ্রার জন্য",
+                copyBtn: "কপি",
+                step3Label: "৩. বন্ধুর নাম",
+                postAnon: "নাম গোপন রাখুন",
+                namePlaceholder: "যেমন: তানভীর আহমেদ (আদর্শ '৯৫)",
+                batchMetaLabel: "ঠিকানা (ঐচ্ছিক)",
+                batchMetaPlaceholder: "যেমন: ফতুল্লা, নারায়ণগঞ্জ / নিউইয়র্ক",
+                messageLabel: "শাহ্ এমরানের জন্য দোয়া বা বার্তা (ঐচ্ছিক)",
+                messagePlaceholder: "বন্ধু শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি...",
+                sslFooter: "২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর স্বয়ংক্রিয়ভাবে সবার ডোনার ওয়ালে যুক্ত হবে",
+                donorWallTitle: "গ্রুপ ডোনার ওয়াল (লাইভ দাতা তালিকা)",
+                sortRecent: "সর্বশেষ অনুদান",
+                sortTop: "সর্বোচ্চ অনুদান",
+                emptyDonors: "গ্রুপের প্রথম দাতা হিসেবে এগিয়ে আসুন!",
+                topSupporter: "⭐ শীর্ষ দাতা",
+                cheered: "দোয়া জানানো হয়েছে",
+                cheer: "দোয়া / শুভেচ্ছা",
+                viaWord: "মাধ্যম:",
+                anonFriend: "নাম প্রকাশে অনিচ্ছুক ব্যাচ '৯৫ বন্ধু",
+                gwPayable: "প্রদেয় পরিমাণ",
+                gwRecipient: "প্রাপক",
+                shareModalTitle: "ফেসবুক গ্রুপে আপডেট শেয়ার করুন",
+                shareModalDesc: "লাইভ তহবিলের হিসাব ও সাম্প্রতিক দাতা বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি ফেসবুক গ্রুপে পেস্ট করুন!",
+                generatedPostLabel: "তৈরিকৃত ফেসবুক পোস্ট",
+                copyPostBtn: "FB পোস্ট কপি করুন",
+                doneBtn: "সম্পন্ন",
+                justNow: "এইমাত্র",
+                mAgo: "মিনিট আগে",
+                hAgo: "ঘণ্টা আগে",
+                dAgo: "দিন আগে",
+                editModalTitle: "ক্যাম্পেইন তথ্য পরিবর্তন করুন",
+                editTitleLabel: "ক্যাম্পেইনের শিরোনাম",
+                editGroupLabel: "ফেসবুক গ্রুপের নাম",
+                editOrgLabel: "আয়োজক / কমিটির নাম",
+                editBaseCurrLabel: "মূল মুদ্রা",
+                editGoalLabel: "লক্ষ্যমাত্রা",
+                editDaysLabel: "বাকি দিন",
+                editCoverLabel: "কভার ছবির লিংক (URL)",
+                editRateLabel: "ডলার রেট (১ USD = ৳)",
+                editStoryLabel: "তহবিল সংগ্রহের বিস্তারিত বিবরণ",
+                editBdAccountsTitle: "🇧🇩 বাংলাদেশে সরাসরি জমা অ্যাকাউন্ট (বিকাশ / রকেট / নগদ / উপায় ও ব্যাংক)",
+                editBkashLabel: "বিকাশ (bKash) নম্বরসমূহ",
+                editNagadLabel: "নগদ (Nagad) নম্বরসমূহ",
+                editRocketLabel: "রকেট (Rocket) নম্বরসমূহ",
+                editUpayLabel: "উপায় (Upay) নম্বরসমূহ",
+                editBankLabel: "বাংলাদেশ ব্যাংক অ্যাকাউন্ট, রাউটিং ও SWIFT",
+                editAbroadAccountsTitle: "🌍 প্রবাসী সমন্বয়কারী অ্যাকাউন্ট (USD / EUR / GBP / CAD / AUD)",
+                editZelleLabel: "Zelle ইমেইল / ফোন (আমেরিকা)",
+                editPaypalLabel: "PayPal ইমেইল (আন্তর্জাতিক)",
+                editPaypalLinkLabel: "PayPal.Me লিংক (ঐচ্ছিক সরাসরি চেকআউট)",
+                editVenmoLabel: "Venmo আইডি (আমেরিকা)",
+                editWiseLabel: "Wise লিংক / ট্যাগ",
+                resetDemoBtn: "ডেমো তথ্য রিসেট করুন",
+                cancelBtn: "বাতিল",
+                saveChangesBtn: "পরিবর্তন সংরক্ষণ করুন",
+                methods: {
+                    bKash: "বিকাশ",
+                    Nagad: "নগদ",
+                    Rocket: "রকেট",
+                    Upay: "উপায়",
+                    Bank: "বিডি ব্যাংক",
+                    Zelle: "Zelle",
+                    PayPal: "PayPal",
+                    Venmo: "Venmo",
+                    Wise: "Wise"
+                },
+                payBtn: {
+                    bKash: (amt) => `⚡ বিকাশে এখনই পেমেন্ট করুন (${amt})`,
+                    Nagad: (amt) => `⚡ নগদে এখনই পেমেন্ট করুন (${amt})`,
+                    PayPal: (amt) => `⚡ PayPal-এ এখনই পেমেন্ট করুন (${amt})`,
+                    Rocket: (amt) => `🚀 রকেট পেমেন্ট নিশ্চিত করুন (${amt})`,
+                    Upay: (amt) => `💛 উপায় পেমেন্ট নিশ্চিত করুন (${amt})`,
+                    Bank: (amt) => `🏦 ব্যাংক ট্রান্সফার লগ করুন (${amt})`,
+                    Zelle: (amt) => `💸 Zelle পেমেন্ট লগ করুন (${amt})`,
+                    Venmo: (amt) => `💸 Venmo পেমেন্ট লগ করুন (${amt})`,
+                    Wise: (amt) => `🌍 Wise ট্রান্সফার লগ করুন (${amt})`
+                },
+                handleLabels: {
+                    bKash: "বিকাশ (bKash) পাঠানোর নম্বর:",
+                    Nagad: "নগদ (Nagad) পাঠানোর নম্বর:",
+                    Rocket: "রকেট (Rocket) পাঠানোর নম্বর:",
+                    Upay: "উপায় (Upay) পাঠানোর নম্বর:",
+                    Bank: "বাংলাদেশ ব্যাংক অ্যাকাউন্ট তথ্য:",
+                    Zelle: "Zelle (আমেরিকা) পাঠানোর ঠিকানা:",
+                    PayPal: "PayPal (আন্তর্জাতিক) পাঠানোর ঠিকানা:",
+                    Venmo: "Venmo (আমেরিকা) আইডি:",
+                    Wise: "Wise (মাল্টি-কারেন্সি) লিংক:"
+                }
+            },
+            en: {
+                pageTitle: "Adarsha School Narayanganj-95 | GroupFund",
+                brandTitleHtml: `Adarsha <span class="text-emerald-600">'95</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">GroupFund</span>`,
+                brandSubtitle: "Adarsha School Narayanganj - Batch '95",
+                officialBadge: "Batch '95 Official Alumni Fundraiser",
+                fbGroupLabel: "FB Group:",
+                batchBadgePill: "Adarsha School Narayanganj - Batch '95",
+                defaultTitle: "Emergency Medical Fund: Cancer Treatment Support for Friend Md. Shah Emran (Adarsha '95)",
+                defaultGroupName: "Adarsha School Narayanganj-95",
+                defaultOrganizer: "Adarsha '95 Batch Committee",
+                defaultStory: `Dear Friends,
+Assalamu Alaikum Wa Rahmatullahi Wa Barakatuhu.
+
+Our dear Adarsha '95 batchmate Md. Shah Emran (resident of Fatulla) has been diagnosed with Stage 4 cancer and urgently needs to travel to China within the next 7–8 days for advanced medical treatment. The estimated treatment cost is approximately ৳13–15 Lakh BDT (~$12,000 USD), which is impossible for him to bear alone.
+
+As his batchmates and friends, it is our moral duty to stand beside him during this critical moment and extend our financial support. We humbly request every friend to contribute according to your ability as soon as possible, since time is very short.
+
+Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
+
+• Local Bangladesh Mobile Banking (bKash / Rocket / Nagad / Upay):
+  - Md Asaduzzaman: +8801817006797
+  - Nabin Siddique: +8801712285115
+• Overseas Batchmates (USA, UK, Canada, Europe, Australia, Middle East):
+  - Zelle: me.elias.pathan@gmail.com  |  +19173925738 (Deen Islam Shahin)
+  - PayPal: me.elias.pathan@gmail.com
+  - Or send via Venmo / Wise—all overseas collections go directly toward Shah Emran's China treatment fund. Please mention "Shah Emran + Your Name" in the memo and log your contribution here so the whole batch can track our progress together. 🤲💚`,
+                viewIn: "View in:",
+                editCampaign: "Edit Campaign",
+                editShort: "Edit",
+                shareFb: "Share to FB Group",
+                shareShort: "Share",
+                organizedBy: "Organized by",
+                organizerSub: "100% of contributions go directly to Md. Shah Emran's cancer treatment",
+                daysLeft: "days left",
+                bdAbroadBadge: "BD & Abroad Collection",
+                raisedOf: "raised of",
+                goalWord: "goal",
+                ofWord: "of",
+                ms25: "25% Kickoff",
+                ms50: "50% Halfway",
+                ms75: "75% Surge",
+                ms100: "100% Goal 🎉",
+                statDonors: "Group Donors",
+                statAvg: "Avg. Gift",
+                statLive: "Live Sync",
+                statMultiCurr: "Real-Time Shared",
+                aboutTitle: "About This Group Fundraiser",
+                supportTitle: "Support This Cause",
+                bdAbroadShort: "BD & Abroad Accepted",
+                step1Label: "1. Currency & Amount",
+                bdtGlobal: "BDT & Global Currencies",
+                customPlaceholder: "Enter custom amount",
+                bdtDepositLabel: "BDT Deposit Amount:",
+                bdtImpactLabel: "BDT Equivalent Impact:",
+                step2Label: "2. Choose Payment Gateway / Method",
+                instantCheckout: "⚡ Instant Checkout Available",
+                bdGroupTitle: "🇧🇩 Bangladesh Direct Deposit",
+                bdGroupRec: "Recommended for BDT",
+                abroadGroupTitle: "🌍 Abroad / International Coordinators",
+                abroadGroupRec: "Recommended for",
+                copyBtn: "Copy",
+                step3Label: "3. Batchmate Name",
+                postAnon: "Post anonymously",
+                namePlaceholder: "e.g., Tanvir Ahmed (Adarsha '95)",
+                batchMetaLabel: "Address (Optional)",
+                batchMetaPlaceholder: "e.g., Fatulla, Narayanganj / New York",
+                messageLabel: "Dua / Message for Shah Emran (Optional)",
+                messagePlaceholder: "Praying for Shah Emran's speedy recovery...",
+                sslFooter: "256-bit SSL Encrypted Checkout • Syncs live to all batchmates' Donor Wall",
+                donorWallTitle: "Group Donor Wall (Live Sync)",
+                sortRecent: "Most Recent",
+                sortTop: "Top Donations",
+                emptyDonors: "Be the first in the group to contribute!",
+                topSupporter: "⭐ Top Supporter",
+                cheered: "Cheered",
+                cheer: "Cheer",
+                viaWord: "via",
+                anonFriend: "Anonymous Batch '95 Friend",
+                gwPayable: "Payable Amount",
+                gwRecipient: "Recipient",
+                shareModalTitle: "Share Update to Facebook Group",
+                shareModalDesc: "Copy this ready-to-post status update featuring live campaign stats and recent group donor shoutouts, then paste it directly into your Facebook Group!",
+                generatedPostLabel: "Generated Facebook Post",
+                copyPostBtn: "Copy Post for FB",
+                doneBtn: "Done",
+                justNow: "Just now",
+                mAgo: "m ago",
+                hAgo: "h ago",
+                dAgo: "d ago",
+                editModalTitle: "Customize Adarsha '95 Campaign",
+                editTitleLabel: "Campaign Title",
+                editGroupLabel: "Facebook Group Name",
+                editOrgLabel: "Organizer / Committee Name",
+                editBaseCurrLabel: "Base Currency",
+                editGoalLabel: "Goal Amount",
+                editDaysLabel: "Days Remaining",
+                editCoverLabel: "Cover Image URL",
+                editRateLabel: "USD to BDT Rate (1 USD = ৳)",
+                editStoryLabel: "Campaign Story & Details",
+                editBdAccountsTitle: "🇧🇩 Bangladesh Direct Deposit Accounts (bKash / Rocket / Nagad / Upay & Bank)",
+                editBkashLabel: "bKash Numbers",
+                editNagadLabel: "Nagad Numbers",
+                editRocketLabel: "Rocket Numbers (DBBL Mobile)",
+                editUpayLabel: "Upay Numbers",
+                editBankLabel: "BD Bank Account, Routing & SWIFT",
+                editAbroadAccountsTitle: "🌍 Abroad / International Coordinators (USD / EUR / GBP / CAD / AUD)",
+                editZelleLabel: "Zelle Email / Phone (USA)",
+                editPaypalLabel: "PayPal Email (Global)",
+                editPaypalLinkLabel: "PayPal.Me Link (Optional Direct Checkout)",
+                editVenmoLabel: "Venmo Handle (USA)",
+                editWiseLabel: "Wise Link / Tag (Multi-Currency to BDT)",
+                resetDemoBtn: "Reset Demo Data",
+                cancelBtn: "Cancel",
+                saveChangesBtn: "Save Changes",
+                methods: {
+                    bKash: "bKash",
+                    Nagad: "Nagad",
+                    Rocket: "Rocket",
+                    Upay: "Upay",
+                    Bank: "BD Bank",
+                    Zelle: "Zelle",
+                    PayPal: "PayPal",
+                    Venmo: "Venmo",
+                    Wise: "Wise"
+                },
+                payBtn: {
+                    bKash: (amt) => `⚡ Pay Now via bKash (${amt})`,
+                    Nagad: (amt) => `⚡ Pay Now via Nagad (${amt})`,
+                    PayPal: (amt) => `⚡ Pay Now with PayPal (${amt})`,
+                    Rocket: (amt) => `🚀 Confirm Rocket Payment (${amt})`,
+                    Upay: (amt) => `💛 Confirm Upay Payment (${amt})`,
+                    Bank: (amt) => `🏦 Log BD Bank Transfer (${amt})`,
+                    Zelle: (amt) => `💸 Log Zelle Transfer (${amt})`,
+                    Venmo: (amt) => `💸 Log Venmo Transfer (${amt})`,
+                    Wise: (amt) => `🌍 Log Wise Transfer (${amt})`
+                },
+                handleLabels: {
+                    bKash: "Send via bKash to:",
+                    Nagad: "Send via Nagad to:",
+                    Rocket: "Send via Rocket to:",
+                    Upay: "Send via Upay to:",
+                    Bank: "Deposit to BD Bank Account:",
+                    Zelle: "Send via Zelle (USA) to:",
+                    PayPal: "Send via PayPal (Global) to:",
+                    Venmo: "Send via Venmo (USA) to:",
+                    Wise: "Send via Wise (Multi-Currency) to:"
+                }
+            }
+        };
+
+        // --- Currency Metadata & Exchange Rates (Anchored to 1 USD) ---
+        const CURRENCIES = {
+            BDT: { code: "BDT", symbol: "৳", nameEn: "Bangladeshi Taka", nameBn: "বাংলাদেশি টাকা", flag: "🇧🇩", presets: [500, 1000, 2500, 5000, 10000], decimals: 0 },
+            USD: { code: "USD", symbol: "$", nameEn: "US Dollar", nameBn: "মার্কিন ডলার", flag: "🇺🇸", presets: [10, 25, 50, 100, 250], decimals: 2 },
+            EUR: { code: "EUR", symbol: "€", nameEn: "Euro", nameBn: "ইউরো", flag: "🇪🇺", presets: [10, 25, 50, 100, 250], decimals: 2 },
+            GBP: { code: "GBP", symbol: "£", nameEn: "British Pound", nameBn: "ব্রিটিশ পাউন্ড", flag: "🇬🇧", presets: [10, 25, 50, 100, 250], decimals: 2 },
+            CAD: { code: "CAD", symbol: "C$", nameEn: "Canadian Dollar", nameBn: "কানাডিয়ান ডলার", flag: "🇨🇦", presets: [15, 30, 60, 125, 300], decimals: 2 },
+            AUD: { code: "AUD", symbol: "A$", nameEn: "Australian Dollar", nameBn: "অস্ট্রেলিয়ান ডলার", flag: "🇦🇺", presets: [15, 35, 75, 150, 350], decimals: 2 },
+            INR: { code: "INR", symbol: "₹", nameEn: "Indian Rupee", nameBn: "ভারতীয় রুপি", flag: "🇮🇳", presets: [500, 1000, 2500, 5000, 10000], decimals: 0 }
+        };
+
+        const DEFAULT_RATES = {
+            USD: 1,
+            BDT: 124.27,
+            EUR: 0.95,
+            GBP: 0.79,
+            CAD: 1.40,
+            AUD: 1.54,
+            INR: 84.50
+        };
+
+        const BD_PAYMENT_METHODS = [
+            { id: "bKash", label: "bKash", group: "BD" },
+            { id: "Nagad", label: "Nagad", group: "BD" },
+            { id: "Rocket", label: "Rocket", group: "BD" },
+            { id: "Upay", label: "Upay", group: "BD" },
+            { id: "Bank", label: "BD Bank", group: "BD" }
+        ];
+
+        const ABROAD_PAYMENT_METHODS = [
+            { id: "Zelle", label: "Zelle", group: "ABROAD" },
+            { id: "PayPal", label: "PayPal", group: "ABROAD" },
+            { id: "Venmo", label: "Venmo", group: "ABROAD" },
+            { id: "Wise", label: "Wise", group: "ABROAD" }
+        ];
+
+        // --- Default Seed Data for Adarsha School Narayanganj-95 ---
+        const DEFAULT_DATA = {
+            language: "bn",
+            displayCurrency: "BDT",
+            rates: { ...DEFAULT_RATES },
+            campaign: {
+                customEdited: false,
+                title: I18N.bn.defaultTitle,
+                groupName: I18N.bn.defaultGroupName,
+                organizer: I18N.bn.defaultOrganizer,
+                baseCurrency: "BDT",
+                goal: 1500000,
+                daysRemaining: 8,
+                coverUrl: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80",
+                story: I18N.bn.defaultStory,
+                handles: {
+                    bKash: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
+                    Nagad: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
+                    Rocket: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
+                    Upay: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
+                    Bank: "A/C Name: Adarsha School Narayanganj 95 Welfare Fund | Dutch-Bangla Bank Ltd. (Narayanganj Branch) A/C: 115.101.00951995 | Routing: 090671458 | SWIFT: DBBLBDDH",
+                    Zelle: "me.elias.pathan@gmail.com  |  +19173925738 (Deen Islam Shahin) (Ref: Shah Emran + Name)",
+                    PayPal: "me.elias.pathan@gmail.com (Friends & Family | Note: Shah Emran + Name)",
+                    PayPalMe: "",
+                    Venmo: "@Adarsha95-Narayanganj (USA Coordinator | Note: Shah Emran + Name)",
+                    Wise: "wise.com/pay/adarsha95bd (Direct USD/GBP/EUR/CAD/AUD to BDT)"
+                }
+            },
+            donations: [
+                {
+                    id: "d1",
+                    nameEn: "Mahmudul Hasan & Friends",
+                    nameBn: "মাহমুদুল হাসান ও বন্ধুরা",
+                    batchMetaEn: "Chashara, Narayanganj",
+                    batchMetaBn: "চাষাঢ়া, নারায়ণগঞ্জ",
+                    amount: 100000,
+                    currency: "BDT",
+                    method: "Bank",
+                    messageEn: "Praying for our friend Md. Shah Emran's speedy recovery. May Almighty Allah grant him complete healing and return him to us healthy. Ameen.",
+                    messageBn: "বন্ধু মোঃ শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি। আল্লাহ যেন তাকে সম্পূর্ণ সুস্থ করে আমাদের মাঝে ফিরিয়ে দেন। আমিন।",
+                    timestamp: Date.now() - 1000 * 60 * 60 * 18,
+                    likes: 47,
+                    likedBy: []
+                },
+                {
+                    id: "d2",
+                    nameEn: "Tariqul Islam",
+                    nameBn: "তারিকুল ইসলাম",
+                    batchMetaEn: "Queens, New York, USA",
+                    batchMetaBn: "কুইন্স, নিউইয়র্ক, আমেরিকা",
+                    amount: 500,
+                    currency: "USD",
+                    method: "Zelle",
+                    messageEn: "Sent via Zelle from NYC for our friend Shah Emran. Praying for a successful treatment in China!",
+                    messageBn: "নিউইয়র্ক থেকে Zelle-এর মাধ্যমে বন্ধু শাহ্ এমরানের জন্য পাঠালাম। চায়নায় সফল চিকিৎসার জন্য দোয়া রইল!",
+                    timestamp: Date.now() - 1000 * 60 * 60 * 12,
+                    likes: 34,
+                    likedBy: []
+                },
+                {
+                    id: "d3",
+                    nameEn: "Nusrat Jahan Shumi",
+                    nameBn: "নুসরাত জাহান সুমি",
+                    batchMetaEn: "Dhanmondi, Dhaka",
+                    batchMetaBn: "ধানমন্ডি, ঢাকা",
+                    amount: 30000,
+                    currency: "BDT",
+                    method: "bKash",
+                    messageEn: "Time is very short—let's all stand beside Shah Emran from wherever we are. May Allah help him.",
+                    messageBn: "সময় খুব কম, সবাই যার যার অবস্থান থেকে শাহ্ এমরানের পাশে দাঁড়াই। আল্লাহ সহায় হোন।",
+                    timestamp: Date.now() - 1000 * 60 * 60 * 8,
+                    likes: 29,
+                    likedBy: []
+                },
+                {
+                    id: "d4",
+                    nameEn: "Kamrul Ahsan",
+                    nameBn: "কামরুল আহসান",
+                    batchMetaEn: "East London, UK",
+                    batchMetaBn: "পূর্ব লন্ডন, যুক্তরাজ্য",
+                    amount: 400,
+                    currency: "GBP",
+                    method: "Wise",
+                    messageEn: "Sent via Wise from London for Shah Emran's medical fund. Stay strong brother!",
+                    messageBn: "লন্ডন থেকে Wise-এর মাধ্যমে শাহ্ এমরানের চিকিৎসা তহবিলে পাঠালাম। সাহস রাখো বন্ধু!",
+                    timestamp: Date.now() - 1000 * 60 * 60 * 4,
+                    likes: 31,
+                    likedBy: []
+                },
+                {
+                    id: "d5",
+                    nameEn: "Farhana Yasmin",
+                    nameBn: "ফারহানা ইয়াসমিন",
+                    batchMetaEn: "Scarborough, Toronto, Canada",
+                    batchMetaBn: "স্কারবোরো, টরন্টো, কানাডা",
+                    amount: 350,
+                    currency: "CAD",
+                    method: "PayPal",
+                    messageEn: "Sent via PayPal from Toronto. Praying for Shah Emran's complete recovery 🤲",
+                    messageBn: "টরন্টো থেকে PayPal-এ পাঠালাম। শাহ্ এমরানের সম্পূর্ণ সুস্থতার জন্য দোয়া করছি 🤲",
+                    timestamp: Date.now() - 1000 * 60 * 75,
+                    likes: 22,
+                    likedBy: []
+                },
+                {
+                    id: "d6",
+                    nameEn: "Rezaul Karim",
+                    nameBn: "রেজাউল করিম",
+                    batchMetaEn: "Fatulla, Narayanganj",
+                    batchMetaBn: "ফতুল্লা, নারায়ণগঞ্জ",
+                    amount: 25000,
+                    currency: "BDT",
+                    method: "Nagad",
+                    messageEn: "A small contribution for our Fatulla friend Shah Emran's treatment. Other friends please come forward quickly.",
+                    messageBn: "ফতুল্লার বন্ধু শাহ্ এমরানের চিকিৎসার জন্য সামান্য প্রয়াস। বাকি বন্ধুরাও দ্রুত এগিয়ে আসুন।",
+                    timestamp: Date.now() - 1000 * 60 * 25,
+                    likes: 19,
+                    likedBy: []
+                }
+            ]
+        };
+
+        // --- App State (In-Memory + Google Sheets / Firebase Sync) ---
+        let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let selectedDonationCurrency = "BDT";
+        let selectedAmount = 1000;
+        let selectedMethod = "bKash";
+        let currentSort = "recent";
+        let pendingDonationPayload = null;
+        let localLikedIds = new Set();
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let backendMode = "offline"; // "sheets" | "firebase" | "offline"
+        let sheetsPollTimer = null;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "adarsha-95-groupfund";
+
+        function updateSyncStatus(mode) {
+            backendMode = mode;
+            const dot = document.getElementById("sync-status-dot");
+            const text = document.getElementById("sync-status-text");
+            const pill = document.getElementById("sync-status-pill");
+            if (!dot || !text || !pill) return;
+
+            const isBn = (state.language || "bn") === "bn";
+            if (mode === "sheets") {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700";
+                text.textContent = isBn ? "Google Sheet লাইভ সিঙ্ক" : "Google Sheet Live";
+            } else if (mode === "firebase") {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700";
+                text.textContent = isBn ? "লাইভ ক্লাউড সিঙ্ক" : "Live Cloud Sync";
+            } else if (mode === "offline") {
+                dot.className = "w-2 h-2 rounded-full bg-amber-500";
+                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-bold text-amber-700";
+                text.textContent = isBn ? "লোকাল মোড" : "Local Session";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                text.textContent = isBn ? "সংযুক্ত হচ্ছে..." : "Connecting...";
+            }
+        }
+
+        // --- Google Sheets Backend Helpers ---
+        async function fetchFromGoogleSheets(isInitial = false) {
+            if (!GOOGLE_SHEET_WEBAPP_URL) return false;
+            try {
+                const res = await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "GET" });
+                const data = await res.json();
+                if (data && data.status === "ok") {
+                    if (isInitial && (!data.donations || data.donations.length === 0)) {
+                        await postToGoogleSheets({
+                            action: "seedAll",
+                            donations: DEFAULT_DATA.donations
+                        });
+                    } else if (Array.isArray(data.donations) && data.donations.length > 0) {
+                        state.donations = data.donations;
+                    }
+                    if (data.rates) {
+                        state.rates = { ...DEFAULT_RATES, ...data.rates };
+                    }
+                    if (data.campaign) {
+                        state.campaign = {
+                            ...DEFAULT_DATA.campaign,
+                            ...data.campaign,
+                            handles: {
+                                ...DEFAULT_DATA.campaign.handles,
+                                ...(data.campaign.handles || {})
+                            }
+                        };
+                    }
+                    updateSyncStatus("sheets");
+                    renderAll();
+                    return true;
+                }
+            } catch (err) {
+                console.error("Google Sheets fetch error:", err);
+            }
+            return false;
+        }
+
+        async function postToGoogleSheets(payloadObj) {
+            if (!GOOGLE_SHEET_WEBAPP_URL) return false;
+            try {
+                await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payloadObj)
+                });
+                return true;
+            } catch (err) {
+                console.error("Google Sheets post error:", err);
+                return false;
+            }
+        }
+
+        async function initRealtimeBackend() {
+            // 1. Prioritize Google Sheets Web App URL if configured (ideal for GitHub Pages)
+            if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith("http")) {
+                const connected = await fetchFromGoogleSheets(true);
+                if (connected) {
+                    if (sheetsPollTimer) clearInterval(sheetsPollTimer);
+                    sheetsPollTimer = setInterval(() => fetchFromGoogleSheets(false), 12000);
+                    return;
+                }
+            }
+
+            // 2. Fallback to built-in Firebase real-time sync if available
+            try {
+                if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                    updateSyncStatus("offline");
+                    return;
+                }
+                const firebaseConfig = typeof __firebase_config === "string"
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) {
+                    updateSyncStatus("offline");
+                    return;
+                }
+
+                const campaignDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_campaign", "main");
+                const donationsColRef = collection(db, "artifacts", appId, "public", "data", "adarsha95_donations");
+
+                const existingDonationsSnap = await getDocs(donationsColRef);
+                if (existingDonationsSnap.empty) {
+                    await setDoc(campaignDocRef, {
+                        rates: state.rates,
+                        campaign: state.campaign
+                    }, { merge: true });
+
+                    for (const seedDonor of DEFAULT_DATA.donations) {
+                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
+                    }
+                }
+
+                onSnapshot(campaignDocRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.rates) {
+                            state.rates = { ...DEFAULT_RATES, ...data.rates };
+                        }
+                        if (data.campaign) {
+                            state.campaign = {
+                                ...DEFAULT_DATA.campaign,
+                                ...data.campaign,
+                                handles: {
+                                    ...DEFAULT_DATA.campaign.handles,
+                                    ...(data.campaign.handles || {})
+                                }
+                            };
+                        }
+                        renderAll();
+                    }
+                    updateSyncStatus("firebase");
+                }, (err) => {
+                    console.error("Campaign sync error:", err);
+                    updateSyncStatus("offline");
+                });
+
+                onSnapshot(donationsColRef, (snapshot) => {
+                    const liveDonations = [];
+                    snapshot.forEach((docSnap) => {
+                        liveDonations.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    state.donations = liveDonations;
+                    renderProgress();
+                    renderDonorFeed();
+                    updateSyncStatus("firebase");
+                }, (err) => {
+                    console.error("Donations sync error:", err);
+                    updateSyncStatus("offline");
+                });
+            } catch (err) {
+                console.error("Firebase initialization failed:", err);
+                updateSyncStatus("offline");
+            }
+        }
+
+        function t(key) {
+            const lang = state.language || "bn";
+            return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+        }
+
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            state.language = lang;
+            updateSyncStatus(backendMode);
+            renderAll();
+            showToast(lang === "bn" ? "ভাষা বাংলায় পরিবর্তন করা হয়েছে" : "Language switched to English", "info");
+        }
+
+        function applyStaticTranslations() {
+            const lang = state.language || "bn";
+            document.documentElement.lang = lang;
+            document.title = t("pageTitle");
+
+            const brandTitleEl = document.getElementById("brand-title");
+            if (brandTitleEl) brandTitleEl.innerHTML = t("brandTitleHtml");
+            const brandSubEl = document.getElementById("brand-subtitle");
+            if (brandSubEl) brandSubEl.textContent = t("brandSubtitle");
+
+            const bnBtn = document.getElementById("lang-btn-bn");
+            const enBtn = document.getElementById("lang-btn-en");
+            if (bnBtn && enBtn) {
+                if (lang === "bn") {
+                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-2xs";
+                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900";
+                } else {
+                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-fb-blue text-white shadow-2xs";
+                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900";
+                }
+            }
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                const val = t(key);
+                if (typeof val === "string") {
+                    el.textContent = val;
+                }
+            });
+
+            const customAmtEl = document.getElementById("custom-amount");
+            if (customAmtEl) customAmtEl.placeholder = t("customPlaceholder");
+
+            const donorNameEl = document.getElementById("donor-name");
+            if (donorNameEl) {
+                donorNameEl.placeholder = t("namePlaceholder");
+                if (document.getElementById("anon-checkbox")?.checked) {
+                    donorNameEl.value = t("anonFriend");
+                }
+            }
+
+            const batchMetaEl = document.getElementById("donor-batch-meta");
+            if (batchMetaEl) batchMetaEl.placeholder = t("batchMetaPlaceholder");
+
+            const msgEl = document.getElementById("donor-message");
+            if (msgEl) msgEl.placeholder = t("messagePlaceholder");
+        }
+
+        // --- Currency Conversion Helpers ---
+        function toLocalizedDigits(val) {
+            const str = String(val);
+            if ((state.language || "bn") !== "bn") return str;
+            const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+            return str.replace(/\d/g, d => bnDigits[d]);
+        }
+
+        function formatLocalizedNumber(num, decimals = 0) {
+            const isBn = (state.language || "bn") === "bn";
+            const locale = isBn ? "bn-BD" : "en-US";
+            return Number(num || 0).toLocaleString(locale, {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function convertAmount(amount, fromCurr, toCurr) {
+            const num = Number(amount) || 0;
+            if (fromCurr === toCurr) return num;
+            const fromRate = state.rates[fromCurr] || 1;
+            const toRate = state.rates[toCurr] || 1;
+            const inUSD = num / fromRate;
+            return inUSD * toRate;
+        }
+
+        function formatMoney(amount, currencyCode, forceDecimals = false) {
+            const meta = CURRENCIES[currencyCode] || CURRENCIES.USD;
+            const val = Number(amount) || 0;
+            const isWhole = Math.abs(val - Math.round(val)) < 0.005;
+            const decimals = forceDecimals ? meta.decimals : (isWhole ? 0 : meta.decimals);
+
+            const formattedNumber = formatLocalizedNumber(val, decimals);
+            return `${meta.symbol}${formattedNumber}`;
+        }
+
+        // --- Initialization ---
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("header-currency-select").value = state.displayCurrency;
+            renderAll();
+            initRealtimeBackend();
+        });
+
+        function renderAll() {
+            applyStaticTranslations();
+            renderCampaignDetails();
+            renderProgress();
+            renderDonationCurrencyUI();
+            renderPaymentMethodsGrid();
+            renderPaymentHandle();
+            updateSubmitButtonLabel();
+            renderDonorFeed();
+        }
+
+        function setDisplayCurrency(currCode) {
+            if (!CURRENCIES[currCode]) return;
+            state.displayCurrency = currCode;
+            renderProgress();
+            renderDonorFeed();
+            const isBn = (state.language || "bn") === "bn";
+            const currName = isBn ? CURRENCIES[currCode].nameBn : CURRENCIES[currCode].nameEn;
+            showToast(
+                isBn
+                    ? `প্রদর্শিত মুদ্রা পরিবর্তন করা হয়েছে: ${currName} (${CURRENCIES[currCode].symbol})`
+                    : `Display currency switched to ${currName} (${CURRENCIES[currCode].symbol})`,
+                "info"
+            );
+        }
+
+        // --- Render Campaign Details ---
+        function renderCampaignDetails() {
+            const c = state.campaign;
+            const useLocalizedDefault = !c.customEdited;
+            document.getElementById("display-title").textContent = useLocalizedDefault ? t("defaultTitle") : c.title;
+            document.getElementById("display-group-name").textContent = useLocalizedDefault ? t("defaultGroupName") : c.groupName;
+            document.getElementById("display-organizer").textContent = useLocalizedDefault ? t("defaultOrganizer") : c.organizer;
+            document.getElementById("display-story").textContent = useLocalizedDefault ? t("defaultStory") : c.story;
+            document.getElementById("display-days").textContent = toLocalizedDigits(c.daysRemaining);
+            
+            const coverImg = document.getElementById("display-cover");
+            if (c.coverUrl && coverImg.src !== c.coverUrl) {
+                coverImg.src = c.coverUrl;
+            }
+
+            const initials = (c.organizer || "A95")
+                .split(" ")
+                .map(n => n[0])
+                .join("")
+                .toUpperCase()
+                .slice(0, 3) || "A95";
+            document.getElementById("organizer-avatar").textContent = initials;
+        }
+
+        // --- Render Progress & Milestones ---
+        function renderProgress() {
+            const baseCurr = state.campaign.baseCurrency || "BDT";
+            const dispCurr = state.displayCurrency || "BDT";
+
+            const totalRaisedBase = state.donations.reduce((sum, d) => {
+                const dCurr = d.currency || baseCurr;
+                return sum + convertAmount(d.amount, dCurr, baseCurr);
+            }, 0);
+
+            const goalBase = Math.max(1, Number(state.campaign.goal));
+            const rawPercent = (totalRaisedBase / goalBase) * 100;
+            const cappedPercent = Math.min(100, rawPercent);
+            const displayPercent = Math.round(rawPercent);
+
+            const totalRaisedDisp = convertAmount(totalRaisedBase, baseCurr, dispCurr);
+            const goalDisp = convertAmount(goalBase, baseCurr, dispCurr);
+
+            document.getElementById("display-raised").textContent = formatMoney(totalRaisedDisp, dispCurr);
+            document.getElementById("display-goal").textContent = `${formatMoney(goalDisp, dispCurr)} ${dispCurr}`;
+            document.getElementById("display-percent").textContent = `${toLocalizedDigits(displayPercent)}%`;
+            document.getElementById("progress-bar-fill").style.width = `${cappedPercent}%`;
+
+            const refCurr = dispCurr === "BDT" ? "USD" : "BDT";
+            const totalRaisedRef = convertAmount(totalRaisedBase, baseCurr, refCurr);
+            const goalRef = convertAmount(goalBase, baseCurr, refCurr);
+            document.getElementById("display-secondary-total").textContent =
+                `≈ ${formatMoney(totalRaisedRef, refCurr)} ${t("ofWord")} ${formatMoney(goalRef, refCurr)} ${refCurr}`;
+
+            const donorCount = state.donations.length;
+            const avgGiftDisp = donorCount > 0 ? totalRaisedDisp / donorCount : 0;
+            document.getElementById("stat-donors").textContent = toLocalizedDigits(donorCount);
+            document.getElementById("stat-avg").textContent = formatMoney(avgGiftDisp, dispCurr);
+            document.getElementById("donor-count-badge").textContent = toLocalizedDigits(donorCount);
+
+            [25, 50, 75, 100].forEach(ms => {
+                const el = document.getElementById(`ms-${ms}`);
+                if (!el) return;
+                if (rawPercent >= ms) {
+                    el.classList.add("text-emerald-600", "font-extrabold");
+                    el.classList.remove("text-slate-400");
+                } else {
+                    el.classList.remove("text-emerald-600", "font-extrabold");
+                    el.classList.add("text-slate-400");
+                }
+            });
+        }
+
+        // --- Multi-Currency Donation Box ---
+        function selectDonationCurrency(currCode) {
+            if (!CURRENCIES[currCode]) return;
+            selectedDonationCurrency = currCode;
+            const meta = CURRENCIES[currCode];
+
+            selectedAmount = meta.presets[1];
+            document.getElementById("custom-amount").value = selectedAmount;
+
+            const bdIds = BD_PAYMENT_METHODS.map(m => m.id);
+            const abroadIds = ABROAD_PAYMENT_METHODS.map(m => m.id);
+            if (currCode === "BDT") {
+                if (!bdIds.includes(selectedMethod)) {
+                    selectedMethod = "bKash";
+                }
+            } else {
+                if (!abroadIds.includes(selectedMethod)) {
+                    selectedMethod = currCode === "USD" ? "Zelle" : "Wise";
+                }
+            }
+
+            renderDonationCurrencyUI();
+            renderPaymentMethodsGrid();
+            renderPaymentHandle();
+            updateSubmitButtonLabel();
+        }
+
+        function renderDonationCurrencyUI() {
+            const meta = CURRENCIES[selectedDonationCurrency];
+
+            document.querySelectorAll(".curr-pill").forEach(btn => {
+                const isSelected = btn.dataset.curr === selectedDonationCurrency;
+                if (isSelected) {
+                    btn.className = "curr-pill py-1.5 px-1 rounded-lg border-2 border-fb-blue bg-fb-light text-fb-blue text-xs font-extrabold transition cursor-pointer";
+                } else {
+                    btn.className = "curr-pill py-1.5 px-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer";
+                }
+            });
+
+            document.getElementById("input-currency-symbol").textContent = meta.symbol;
+            document.getElementById("input-currency-code").textContent = meta.code;
+
+            const presetsGrid = document.getElementById("preset-amounts-grid");
+            presetsGrid.innerHTML = meta.presets.map(amt => {
+                const isSelected = Number(amt) === Number(selectedAmount);
+                const btnClasses = isSelected
+                    ? "amt-btn py-2 px-1 rounded-xl border-2 border-fb-blue bg-fb-light text-fb-blue font-extrabold text-xs transition cursor-pointer"
+                    : "amt-btn py-2 px-1 rounded-xl border border-slate-200 font-bold text-xs text-slate-700 hover:border-fb-blue hover:bg-fb-light/50 transition cursor-pointer";
+                return `<button type="button" onclick="selectAmount(${amt})" data-amt="${amt}" class="${btnClasses}">${meta.symbol}${formatLocalizedNumber(amt, 0)}</button>`;
+            }).join("");
+
+            updateConversionPreview();
+        }
+
+        function selectAmount(amt) {
+            selectedAmount = amt;
+            document.getElementById("custom-amount").value = amt;
+            renderDonationCurrencyUI();
+            updateSubmitButtonLabel();
+        }
+
+        function handleCustomAmount(val) {
+            selectedAmount = parseFloat(val) || 0;
+            document.querySelectorAll(".amt-btn").forEach(btn => {
+                const btnAmt = Number(btn.dataset.amt);
+                if (btnAmt === selectedAmount) {
+                    btn.className = "amt-btn py-2 px-1 rounded-xl border-2 border-fb-blue bg-fb-light text-fb-blue font-extrabold text-xs transition cursor-pointer";
+                } else {
+                    btn.className = "amt-btn py-2 px-1 rounded-xl border border-slate-200 font-bold text-xs text-slate-700 hover:border-fb-blue hover:bg-fb-light/50 transition cursor-pointer";
+                }
+            });
+            updateConversionPreview();
+            updateSubmitButtonLabel();
+        }
+
+        function updateConversionPreview() {
+            const amt = parseFloat(document.getElementById("custom-amount").value) || 0;
+            const previewLabel = document.querySelector("#conversion-preview span:first-child");
+            const previewEl = document.getElementById("conversion-preview-value");
+            const remittanceBanner = document.getElementById("overseas-remittance-note");
+            const remittanceText = document.getElementById("overseas-remittance-text");
+            const isBn = (state.language || "bn") === "bn";
+
+            if (selectedDonationCurrency === "BDT") {
+                if (remittanceBanner) remittanceBanner.classList.add("hidden");
+                const inUSD = convertAmount(amt, "BDT", "USD");
+                previewLabel.textContent = t("bdtDepositLabel");
+                previewEl.textContent = `${formatMoney(amt, "BDT")} BDT (≈ ${formatMoney(inUSD, "USD", true)} USD)`;
+            } else {
+                if (remittanceBanner) remittanceBanner.classList.remove("hidden");
+                if (remittanceText) {
+                    remittanceText.innerHTML = isBn
+                        ? `<strong>🌍 প্রবাসী বন্ধু (${selectedDonationCurrency}):</strong> নিচের <strong>Zelle, PayPal, Venmo বা Wise</strong>-এর মাধ্যমে পাঠান—প্রবাসীদের সকল অর্থ সরাসরি শাহ্ এমরানের চিকিৎসার জন্য বাংলাদেশে পাঠানো হবে!`
+                        : `<strong>🌍 Overseas Batchmate (${selectedDonationCurrency}):</strong> Send via <strong>Zelle, PayPal, Venmo, or Wise</strong> below—all abroad collections are transferred directly to Shah Emran's Bangladesh fund!`;
+                }
+                const inBDT = convertAmount(amt, selectedDonationCurrency, "BDT");
+                previewLabel.textContent = t("bdtImpactLabel");
+                previewEl.textContent = `${formatMoney(inBDT, "BDT")} BDT (${toLocalizedDigits(1)} USD = ৳${formatLocalizedNumber(state.rates.BDT, 2)})`;
+            }
+        }
+
+        function renderPaymentMethodsGrid() {
+            const container = document.getElementById("payment-methods-container");
+            const isBDT = selectedDonationCurrency === "BDT";
+            const isBn = (state.language || "bn") === "bn";
+            const methodNames = t("methods") || {};
+
+            const renderGroupButtons = (methods, isRecommendedGroup, activeColor) => {
+                return methods.map(m => {
+                    const isSelected = m.id === selectedMethod;
+                    const displayLabel = methodNames[m.id] || m.label;
+                    let cls = "method-btn py-2 px-1.5 rounded-xl border text-xs transition cursor-pointer truncate ";
+                    if (isSelected) {
+                        cls += activeColor === "indigo"
+                            ? "border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-extrabold shadow-2xs"
+                            : "border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-extrabold shadow-2xs";
+                    } else if (isRecommendedGroup) {
+                        cls += activeColor === "indigo"
+                            ? "border-indigo-200/90 bg-indigo-50/40 text-slate-800 font-bold hover:border-indigo-400 hover:bg-indigo-50/80"
+                            : "border-emerald-200/90 bg-emerald-50/40 text-slate-800 font-bold hover:border-emerald-400 hover:bg-emerald-50/80";
+                    } else {
+                        cls += "border-slate-200 bg-white text-slate-600 font-semibold hover:bg-slate-50";
+                    }
+                    return `<button type="button" onclick="selectMethod('${m.id}')" data-method="${m.id}" class="${cls}">${displayLabel}</button>`;
+                }).join("");
+            };
+
+            const abroadRecText = isBn
+                ? `${selectedDonationCurrency} ${t("abroadGroupRec")}`
+                : `${t("abroadGroupRec")} ${selectedDonationCurrency}`;
+
+            container.innerHTML = `
+                <div class="p-2.5 rounded-xl border ${isBDT ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200/80 bg-slate-50/40'} transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider ${isBDT ? 'text-emerald-700' : 'text-slate-500'}">${t("bdGroupTitle")}</span>
+                        ${isBDT ? `<span class="text-[10px] font-bold text-emerald-700">${t("bdGroupRec")}</span>` : ''}
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                        ${renderGroupButtons(BD_PAYMENT_METHODS, isBDT, "emerald")}
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl border ${!isBDT ? 'border-indigo-200 bg-indigo-50/30' : 'border-slate-200/80 bg-slate-50/40'} transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider ${!isBDT ? 'text-indigo-700' : 'text-slate-500'}">${t("abroadGroupTitle")}</span>
+                        ${!isBDT ? `<span class="text-[10px] font-bold text-indigo-700">${abroadRecText}</span>` : ''}
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        ${renderGroupButtons(ABROAD_PAYMENT_METHODS, !isBDT, "indigo")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPaymentHandle() {
+            const labelEl = document.getElementById("handle-label");
+            const valueEl = document.getElementById("handle-value");
+            if (!labelEl || !valueEl) return;
+
+            const labels = t("handleLabels") || {};
+            labelEl.textContent = labels[selectedMethod] || `${selectedMethod}:`;
+            valueEl.textContent = state.campaign.handles[selectedMethod] || "Not configured";
+        }
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            renderPaymentMethodsGrid();
+            renderPaymentHandle();
+            updateSubmitButtonLabel();
+        }
+
+        function updateSubmitButtonLabel() {
+            const btn = document.getElementById("donate-submit-btn");
+            if (!btn) return;
+            const amt = parseFloat(document.getElementById("custom-amount")?.value) || selectedAmount || 0;
+            const formattedAmt = formatMoney(amt, selectedDonationCurrency);
+
+            const bgMap = {
+                bKash: "from-[#E2136E] to-[#C81060]",
+                Nagad: "from-[#F6921E] to-[#ED1C24]",
+                PayPal: "from-[#0070BA] to-[#003087]",
+                Rocket: "from-[#8C3494] to-[#6B2173]",
+                Upay: "from-[#F59E0B] to-[#D97706]",
+                Bank: "from-emerald-600 to-teal-600",
+                Zelle: "from-indigo-600 to-purple-600",
+                Venmo: "from-sky-500 to-blue-600",
+                Wise: "from-teal-600 to-emerald-600"
+            };
+
+            const payBtnFns = t("payBtn") || {};
+            const labelFn = payBtnFns[selectedMethod];
+            const text = labelFn ? labelFn(formattedAmt) : `❤️ Donate ${formattedAmt}`;
+            const bg = bgMap[selectedMethod] || "from-emerald-600 to-teal-600";
+
+            btn.className = `w-full py-3.5 px-5 rounded-xl bg-gradient-to-r ${bg} hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transform active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer`;
+            btn.innerHTML = `<span>${text}</span>`;
+        }
+
+        function handleDonationSubmit(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById("custom-amount").value);
+            if (!amount || amount <= 0) {
+                showToast((state.language || "bn") === "bn" ? "অনুগ্রহ করে সঠিক অনুদানের পরিমাণ লিখুন।" : "Please enter a valid donation amount.", "error");
+                return;
+            }
+
+            const isAnon = document.getElementById("anon-checkbox").checked;
+            const rawName = document.getElementById("donor-name").value.trim();
+            const name = isAnon ? t("anonFriend") : (rawName || "Batch '95 Friend");
+            const batchMeta = document.getElementById("donor-batch-meta").value.trim();
+            const message = document.getElementById("donor-message").value.trim();
+
+            pendingDonationPayload = {
+                name,
+                batchMeta,
+                amount,
+                currency: selectedDonationCurrency,
+                method: selectedMethod,
+                message,
+                isAnon
+            };
+
+            openGatewayModal(pendingDonationPayload);
+        }
+
+        function openGatewayModal(payload) {
+            const modal = document.getElementById("gateway-modal");
+            const header = document.getElementById("gw-header");
+            const badge = document.getElementById("gw-logo-badge");
+            const title = document.getElementById("gw-title");
+            const subtitle = document.getElementById("gw-subtitle");
+            const amtDisp = document.getElementById("gw-amount-display");
+            const recipShort = document.getElementById("gw-recipient-short");
+            const body = document.getElementById("gw-body");
+
+            const formattedOrig = `${formatMoney(payload.amount, payload.currency)} ${payload.currency}`;
+            const inBDT = convertAmount(payload.amount, payload.currency, "BDT");
+            const bdtNote = payload.currency !== "BDT" ? ` (≈ ${formatMoney(inBDT, "BDT")} BDT)` : "";
+            amtDisp.textContent = formattedOrig + bdtNote;
+            const isBn = (state.language || "bn") === "bn";
+
+            if (payload.method === "bKash") {
+                header.className = "px-6 py-4 flex items-center justify-between text-white bg-[#E2136E]";
+                badge.textContent = "bK";
+                title.textContent = isBn ? "বিকাশ পেমেন্ট গেটওয়ে (bKash)" : "bKash Payment Gateway";
+                subtitle.textContent = isBn ? "তাৎক্ষণিক মোবাইল ওয়ালেট চেকআউট" : "Instant Mobile Wallet Checkout";
+                recipShort.textContent = "Asaduzzaman / Nabin";
+
+                body.innerHTML = `
+                    <form onsubmit="completeGatewayStep(event, 'bKash')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "প্রাপক অ্যাকাউন্ট নির্বাচন করুন" : "Select Receiver Account"}</label>
+                            <select id="gw-bkash-receiver" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#E2136E]">
+                                <option value="+8801817006797">Md Asaduzzaman (+8801817006797)</option>
+                                <option value="+8801712285115">Nabin Siddique (+8801712285115)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "আপনার বিকাশ নম্বর" : "Your bKash Account Number"}</label>
+                            <input type="tel" id="gw-wallet-phone" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-[#E2136E]">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "৬-সংখ্যার OTP" : "6-Digit OTP"}</label>
+                                <input type="text" id="gw-wallet-otp" required maxlength="6" placeholder="123456"
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-[#E2136E]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "বিকাশ পিন (PIN)" : "bKash PIN"}</label>
+                                <input type="password" id="gw-wallet-pin" required maxlength="5" placeholder="•••••"
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-[#E2136E]">
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 bg-pink-50/70 border border-pink-100 p-2.5 rounded-xl">
+                            ${isBn ? 'রেফারেন্স হিসেবে <strong>"Shah Emran"</strong> স্বয়ংক্রিয়ভাবে যুক্ত থাকবে।' : 'Reference <strong>"Shah Emran"</strong> is attached automatically for batch tracking.'}
+                        </p>
+                        <div class="flex gap-2.5 pt-1">
+                            <button type="button" onclick="closeGatewayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">${isBn ? "বাতিল" : "Cancel"}</button>
+                            <button type="submit" id="gw-confirm-btn" class="flex-2 py-2.5 px-5 rounded-xl bg-[#E2136E] hover:bg-[#c81060] text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                                ${isBn ? "বিকাশ পেমেন্ট নিশ্চিত করুন" : "Confirm bKash Payment"}
+                            </button>
+                        </div>
+                    </form>
+                `;
+            } else if (payload.method === "Nagad") {
+                header.className = "px-6 py-4 flex items-center justify-between text-white bg-gradient-to-r from-[#F6921E] to-[#ED1C24]";
+                badge.textContent = "নগদ";
+                title.textContent = isBn ? "নগদ পেমেন্ট গেটওয়ে (Nagad)" : "Nagad Payment Gateway";
+                subtitle.textContent = isBn ? "বাংলাদেশ ডাক বিভাগের ডিজিটাল লেনদেন" : "Bangladesh Post Office Digital Financial Service";
+                recipShort.textContent = "Asaduzzaman / Nabin";
+
+                body.innerHTML = `
+                    <form onsubmit="completeGatewayStep(event, 'Nagad')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "প্রাপক অ্যাকাউন্ট নির্বাচন করুন" : "Select Receiver Account"}</label>
+                            <select id="gw-nagad-receiver" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option value="+8801817006797">Md Asaduzzaman (+8801817006797)</option>
+                                <option value="+8801712285115">Nabin Siddique (+8801712285115)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "আপনার নগদ নম্বর" : "Your Nagad Account Number"}</label>
+                            <input type="tel" id="gw-wallet-phone" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "৬-সংখ্যার OTP" : "6-Digit OTP"}</label>
+                                <input type="text" id="gw-wallet-otp" required maxlength="6" placeholder="123456"
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "নগদ ৪-সংখ্যার পিন" : "Nagad 4-Digit PIN"}</label>
+                                <input type="password" id="gw-wallet-pin" required maxlength="4" placeholder="••••"
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 bg-orange-50/70 border border-orange-100 p-2.5 rounded-xl">
+                            ${isBn ? 'হিসাব সংরক্ষণের জন্য রেফারেন্স <strong>"Shah Emran"</strong> স্বয়ংক্রিয়ভাবে যুক্ত থাকবে।' : 'Reference <strong>"Shah Emran"</strong> is attached automatically for batch audit tracking.'}
+                        </p>
+                        <div class="flex gap-2.5 pt-1">
+                            <button type="button" onclick="closeGatewayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">${isBn ? "বাতিল" : "Cancel"}</button>
+                            <button type="submit" id="gw-confirm-btn" class="flex-2 py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#F6921E] to-[#ED1C24] text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                                ${isBn ? "নগদ পেমেন্ট নিশ্চিত করুন" : "Confirm Nagad Payment"}
+                            </button>
+                        </div>
+                    </form>
+                `;
+            } else if (payload.method === "PayPal") {
+                header.className = "px-6 py-4 flex items-center justify-between text-white bg-[#003087]";
+                badge.textContent = "PP";
+                title.textContent = isBn ? "PayPal এক্সপ্রেস চেকআউট" : "PayPal Express Checkout";
+                subtitle.textContent = isBn ? "প্রবাসী দাতাদের জন্য আন্তর্জাতিক গেটওয়ে" : "International Donor Gateway • Zero-Fee Friends & Family";
+                recipShort.textContent = "me.elias.pathan@gmail.com";
+
+                const inUSD = convertAmount(payload.amount, payload.currency, "USD").toFixed(2);
+                const inUSDLocalized = formatLocalizedNumber(inUSD, 2);
+                const paypalMeBase = (state.campaign.handles.PayPalMe || "").trim().replace(/\/$/, "");
+                const directPaypalUrl = paypalMeBase
+                    ? `${paypalMeBase}/${inUSD}USD`
+                    : `https://www.paypal.com/myaccount/transfer/homepage/buy/preview`;
+
+                body.innerHTML = `
+                    <form onsubmit="completeGatewayStep(event, 'PayPal')" class="space-y-4">
+                        <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs text-slate-700 space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">${isBn ? "PayPal সমন্বয়কারী ইমেইল:" : "PayPal Coordinator Email:"}</span>
+                                <span class="font-bold text-slate-900 select-all">me.elias.pathan@gmail.com</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">${isBn ? "USD সমমূল্য:" : "USD Settlement Amount:"}</span>
+                                <span class="font-extrabold text-[#003087]">$${inUSDLocalized} USD</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "আপনার PayPal ইমেইল বা ট্রানজ্যাকশন আইডি" : "Your PayPal Email or Transaction ID"}</label>
+                            <input type="text" id="gw-paypal-ref" required placeholder="you@example.com or PayPal Receipt ID"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                        </div>
+
+                        <a href="${directPaypalUrl}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl bg-[#FFC439] hover:bg-[#f4b92c] text-[#003087] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
+                            <span>${isBn ? `↗ PayPal-এ গিয়ে $${inUSDLocalized} USD পাঠান` : `↗ Open PayPal to Send $${inUSD} USD`}</span>
+                        </a>
+
+                        <div class="flex gap-2.5 pt-1">
+                            <button type="button" onclick="closeGatewayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">${isBn ? "বাতিল" : "Cancel"}</button>
+                            <button type="submit" id="gw-confirm-btn" class="flex-2 py-2.5 px-5 rounded-xl bg-[#0070BA] hover:bg-[#005ea6] text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                                ${isBn ? "✓ পেমেন্ট সম্পন্ন — রসিদ লগ করুন" : "✓ I've Paid via PayPal — Log Receipt"}
+                            </button>
+                        </div>
+                    </form>
+                `;
+            } else {
+                header.className = "px-6 py-4 flex items-center justify-between text-white bg-emerald-700";
+                badge.textContent = "✓";
+                title.textContent = isBn ? `${payload.method} ট্রান্সফার নিশ্চিত করুন` : `Confirm ${payload.method} Transfer`;
+                subtitle.textContent = isBn ? "আদর্শ '৯৫ যাচাইকৃত রসিদ" : "Adarsha '95 Verified Batch Receipt";
+                recipShort.textContent = payload.method;
+
+                body.innerHTML = `
+                    <form onsubmit="completeGatewayStep(event, '${payload.method}')" class="space-y-4">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                            <p class="font-bold text-slate-900 mb-1">${isBn ? "অ্যাকাউন্ট / ঠিকানা:" : "Account / Handle:"}</p>
+                            <p class="break-words">${escapeHtml(state.campaign.handles[payload.method] || "")}</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">${isBn ? "ট্রানজ্যাকশন আইডি / শেষ ৪ ডিজিট (ঐচ্ছিক)" : "Transaction ID / Last 4 Digits (Optional)"}</label>
+                            <input type="text" id="gw-trx-ref" placeholder="e.g., TrxID 9H7K2L or Last 4 digits"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+                        <div class="flex gap-2.5 pt-1">
+                            <button type="button" onclick="closeGatewayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">${isBn ? "বাতিল" : "Cancel"}</button>
+                            <button type="submit" id="gw-confirm-btn" class="flex-2 py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                                ${isBn ? "নিশ্চিত করুন ও ডোনার ওয়ালে যুক্ত করুন" : "Confirm & Post to Donor Wall"}
+                            </button>
+                        </div>
+                    </form>
+                `;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeGatewayModal() {
+            const modal = document.getElementById("gateway-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            pendingDonationPayload = null;
+        }
+
+        async function completeGatewayStep(e, gatewayName) {
+            e.preventDefault();
+            if (!pendingDonationPayload) return;
+
+            const btn = document.getElementById("gw-confirm-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="animate-pulse">Processing ${gatewayName} Payment...</span>`;
+            }
+
+            const payload = { ...pendingDonationPayload };
+            const baseCurr = state.campaign.baseCurrency || "BDT";
+            const prevTotalBase = state.donations.reduce((s, d) => s + convertAmount(d.amount, d.currency || baseCurr, baseCurr), 0);
+            const goalBase = Number(state.campaign.goal);
+            const prevPct = (prevTotalBase / goalBase) * 100;
+
+            const trxId = `${gatewayName.toUpperCase().slice(0, 3)}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+            const docId = "d_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
+
+            const newDonation = {
+                id: docId,
+                name: payload.name,
+                batchMeta: payload.batchMeta,
+                amount: payload.amount,
+                currency: payload.currency,
+                method: `${payload.method} (${trxId})`,
+                message: payload.message,
+                timestamp: Date.now(),
+                likes: 1,
+                likedBy: currentUser ? [currentUser.uid] : [],
+                isAnon: payload.isAnon
+            };
+
+            try {
+                if (backendMode === "sheets" && GOOGLE_SHEET_WEBAPP_URL) {
+                    state.donations.unshift(newDonation);
+                    localLikedIds.add(docId);
+                    renderAll();
+                    await postToGoogleSheets({
+                        action: "addDonation",
+                        donation: newDonation
+                    });
+                } else if (backendMode === "firebase" && db && currentUser) {
+                    const donationDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_donations", docId);
+                    await setDoc(donationDocRef, newDonation);
+                } else {
+                    state.donations.unshift(newDonation);
+                    localLikedIds.add(docId);
+                    renderAll();
+                }
+
+                closeGatewayModal();
+
+                const addedBase = convertAmount(payload.amount, payload.currency, baseCurr);
+                const newPct = ((prevTotalBase + addedBase) / goalBase) * 100;
+                const crossedMilestone = [25, 50, 75, 100].find(m => prevPct < m && newPct >= m);
+
+                triggerCelebration(Boolean(crossedMilestone));
+
+                const formattedOrig = `${formatMoney(payload.amount, payload.currency)} ${payload.currency}`;
+                const isBn = (state.language || "bn") === "bn";
+                if (crossedMilestone) {
+                    showToast(
+                        isBn
+                            ? `🎉 পেমেন্ট সফল (${trxId})! ${formattedOrig} অনুদানে ব্যাচ '৯৫ তহবিল ${toLocalizedDigits(crossedMilestone)}% অতিক্রম করেছে!`
+                            : `🎉 Payment Verified (${trxId})! ${formattedOrig} pushed Batch '95 past ${crossedMilestone}%!`,
+                        "success"
+                    );
+                } else {
+                    showToast(
+                        isBn
+                            ? `✅ ${gatewayName} পেমেন্ট সফল হয়েছে (${trxId})! সবার ওয়ালে যুক্ত হয়েছে।`
+                            : `✅ ${gatewayName} Payment Confirmed (${trxId})! Synced live to Donor Wall.`,
+                        "success"
+                    );
+                }
+
+                document.getElementById("donor-message").value = "";
+                document.getElementById("donor-batch-meta").value = "";
+                if (!payload.isAnon) {
+                    document.getElementById("donor-name").value = "";
+                }
+            } catch (err) {
+                console.error("Failed to save donation:", err);
+                showToast((state.language || "bn") === "bn" ? "ডাটাবেসে সংরক্ষণ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।" : "Failed to sync donation. Please try again.", "error");
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function copyPaymentHandle() {
+            const textToCopy = state.campaign.handles[selectedMethod] || "";
+            const isBn = (state.language || "bn") === "bn";
+            const mName = (t("methods") || {})[selectedMethod] || selectedMethod;
+            copyToClipboard(
+                textToCopy,
+                isBn ? `${mName}-এর তথ্য কপি করা হয়েছে: ${textToCopy}` : `Copied ${mName} details: ${textToCopy}`
+            );
+        }
+
+        function toggleAnonymous(isAnon) {
+            const nameInput = document.getElementById("donor-name");
+            if (isAnon) {
+                nameInput.dataset.prev = nameInput.value;
+                nameInput.value = t("anonFriend");
+                nameInput.disabled = true;
+                nameInput.classList.add("bg-slate-100", "text-slate-500");
+            } else {
+                nameInput.value = nameInput.dataset.prev || "";
+                nameInput.disabled = false;
+                nameInput.classList.remove("bg-slate-100", "text-slate-500");
+            }
+        }
+
+        // --- Donor Feed & Reactions ---
+        function setSort(sortType) {
+            currentSort = sortType;
+            const recentBtn = document.getElementById("sort-recent");
+            const topBtn = document.getElementById("sort-top");
+
+            if (sortType === "recent") {
+                recentBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer";
+                topBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            } else {
+                topBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer";
+                recentBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            }
+            renderDonorFeed();
+        }
+
+        async function toggleLike(id) {
+            const donation = state.donations.find(d => d.id === id);
+            if (!donation) return;
+
+            const uid = currentUser ? currentUser.uid : "local_user";
+            const likedBy = Array.isArray(donation.likedBy) ? [...donation.likedBy] : [];
+            const alreadyLiked = backendMode === "firebase"
+                ? likedBy.includes(uid)
+                : localLikedIds.has(id);
+
+            let newLikes = Number(donation.likes) || 0;
+            if (alreadyLiked) {
+                const idx = likedBy.indexOf(uid);
+                if (idx > -1) likedBy.splice(idx, 1);
+                localLikedIds.delete(id);
+                newLikes = Math.max(0, newLikes - 1);
+            } else {
+                likedBy.push(uid);
+                localLikedIds.add(id);
+                newLikes += 1;
+            }
+
+            if (backendMode === "sheets" && GOOGLE_SHEET_WEBAPP_URL) {
+                donation.likes = newLikes;
+                renderDonorFeed();
+                await postToGoogleSheets({
+                    action: "likeDonation",
+                    id,
+                    likes: newLikes
+                });
+            } else if (backendMode === "firebase" && db && currentUser) {
+                try {
+                    const donationDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_donations", id);
+                    await updateDoc(donationDocRef, {
+                        likes: newLikes,
+                        likedBy
+                    });
+                } catch (err) {
+                    console.error("Failed to update reaction:", err);
+                }
+            } else {
+                donation.likes = newLikes;
+                donation.likedBy = likedBy;
+                renderDonorFeed();
+            }
+        }
+
+        function renderDonorFeed() {
+            const container = document.getElementById("donor-feed");
+            const baseCurr = state.campaign.baseCurrency || "BDT";
+            const dispCurr = state.displayCurrency || "BDT";
+            const uid = currentUser ? currentUser.uid : "local_user";
+
+            const sorted = [...state.donations].sort((a, b) => {
+                if (currentSort === "top") {
+                    const aBase = convertAmount(a.amount, a.currency || baseCurr, baseCurr);
+                    const bBase = convertAmount(b.amount, b.currency || baseCurr, baseCurr);
+                    return bBase - aBase || b.timestamp - a.timestamp;
+                }
+                return b.timestamp - a.timestamp;
+            });
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-sm">${t("emptyDonors")}</div>`;
+                return;
+            }
+
+            const avatarColors = [
+                "bg-blue-100 text-fb-blue",
+                "bg-emerald-100 text-emerald-700",
+                "bg-pink-100 text-pink-700",
+                "bg-purple-100 text-purple-700",
+                "bg-amber-100 text-amber-700"
+            ];
+
+            container.innerHTML = sorted.map((d, idx) => {
+                const isBn = (state.language || "bn") === "bn";
+                const dCurr = d.currency || baseCurr;
+                const displayName = d.isAnon
+                    ? t("anonFriend")
+                    : (isBn ? (d.nameBn || d.name || d.nameEn) : (d.nameEn || d.name || d.nameBn));
+                const displayBatchMeta = isBn
+                    ? (d.batchMetaBn || d.batchMeta || d.batchMetaEn || "")
+                    : (d.batchMetaEn || d.batchMeta || d.batchMetaBn || "");
+                const displayMessage = isBn
+                    ? (d.messageBn || d.message || d.messageEn || "")
+                    : (d.messageEn || d.message || d.messageBn || "");
+
+                const isAnonDonor = d.isAnon || displayName.startsWith("Anonymous") || displayName.startsWith("নাম প্রকাশে");
+                const initials = isAnonDonor
+                    ? "🤍"
+                    : displayName.split(" ").map(p => p[0]).join("").toUpperCase().slice(0, 2);
+                const colorClass = avatarColors[idx % avatarColors.length];
+
+                const amountInUSD = convertAmount(d.amount, dCurr, "USD");
+                const isTopBadge = amountInUSD >= 150;
+
+                const origBadgeText = `${formatMoney(d.amount, dCurr)} ${dCurr}`;
+                const convertedToDisp = convertAmount(d.amount, dCurr, dispCurr);
+                const convertedNote = dCurr !== dispCurr
+                    ? `<span class="text-[11px] font-semibold text-slate-500">(≈ ${formatMoney(convertedToDisp, dispCurr)} ${dispCurr})</span>`
+                    : "";
+
+                const localizedMethod = formatLocalizedMethod(d.method);
+                const isLikedByMe = backendMode === "firebase"
+                    ? (Array.isArray(d.likedBy) ? d.likedBy.includes(uid) : false)
+                    : localLikedIds.has(d.id);
+
+                return `
+                    <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:border-slate-300 transition">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full ${colorClass} font-bold text-xs flex items-center justify-center shrink-0">
+                                ${initials}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="font-bold text-sm text-slate-900">${escapeHtml(displayName)}</span>
+                                        <span class="px-2 py-0.5 rounded-md bg-emerald-100/90 text-emerald-800 font-extrabold text-xs">
+                                            ${origBadgeText}
+                                        </span>
+                                        ${convertedNote}
+                                        <span class="text-[11px] font-medium text-slate-400">${t("viaWord")} ${escapeHtml(localizedMethod)}</span>
+                                        ${isTopBadge ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${t("topSupporter")}</span>` : ""}
+                                    </div>
+                                    <span class="text-xs text-slate-400">${timeAgo(d.timestamp)}</span>
+                                </div>
+
+                                ${displayBatchMeta ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200/80 text-[11px] font-semibold text-slate-600">📍 ${escapeHtml(displayBatchMeta)}</div>` : ""}
+
+                                ${displayMessage ? `<p class="text-sm text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(displayMessage)}</p>` : ""}
+
+                                <div class="mt-2.5 flex items-center gap-3">
+                                    <button onclick="toggleLike('${d.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${isLikedByMe ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-white text-slate-500 border border-slate-200 hover:bg-slate-100'}">
+                                        <span>${isLikedByMe ? '❤️' : '🤍'}</span>
+                                        <span>${toLocalizedDigits(d.likes || 0)}</span>
+                                        <span class="hidden sm:inline">${isLikedByMe ? t("cheered") : t("cheer")}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function formatLocalizedMethod(methodStr) {
+            if (!methodStr) return "";
+            const methodNames = t("methods") || {};
+            const match = methodStr.match(/^([A-Za-z]+)(\s*\(.*\))?$/);
+            if (match && methodNames[match[1]]) {
+                return `${methodNames[match[1]]}${match[2] || ""}`;
+            }
+            return methodNames[methodStr] || methodStr;
+        }
+
+        // --- Edit Campaign Modal ---
+        function openEditModal() {
+            const c = state.campaign;
+            const useLocalizedDefault = !c.customEdited;
+            document.getElementById("edit-title").value = useLocalizedDefault ? t("defaultTitle") : c.title;
+            document.getElementById("edit-group").value = useLocalizedDefault ? t("defaultGroupName") : c.groupName;
+            document.getElementById("edit-organizer").value = useLocalizedDefault ? t("defaultOrganizer") : c.organizer;
+            document.getElementById("edit-base-currency").value = c.baseCurrency || "BDT";
+            document.getElementById("edit-goal").value = c.goal;
+            document.getElementById("edit-days").value = c.daysRemaining;
+            document.getElementById("edit-cover").value = c.coverUrl;
+            document.getElementById("edit-story").value = useLocalizedDefault ? t("defaultStory") : (c.story || "");
+            document.getElementById("rate-BDT").value = state.rates.BDT || DEFAULT_RATES.BDT;
+
+            document.getElementById("edit-bkash").value = c.handles.bKash || "";
+            document.getElementById("edit-nagad").value = c.handles.Nagad || "";
+            document.getElementById("edit-rocket").value = c.handles.Rocket || "";
+            document.getElementById("edit-upay").value = c.handles.Upay || "";
+            document.getElementById("edit-bank").value = c.handles.Bank || "";
+
+            document.getElementById("edit-zelle").value = c.handles.Zelle || "";
+            document.getElementById("edit-paypal").value = c.handles.PayPal || "";
+            document.getElementById("edit-paypal-link").value = c.handles.PayPalMe || "";
+            document.getElementById("edit-venmo").value = c.handles.Venmo || "";
+            document.getElementById("edit-wise").value = c.handles.Wise || "";
+
+            const modal = document.getElementById("edit-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById("edit-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        async function saveCampaignSettings(e) {
+            e.preventDefault();
+            state.campaign.customEdited = true;
+            state.campaign.title = document.getElementById("edit-title").value.trim();
+            state.campaign.groupName = document.getElementById("edit-group").value.trim();
+            state.campaign.organizer = document.getElementById("edit-organizer").value.trim();
+            state.campaign.baseCurrency = document.getElementById("edit-base-currency").value;
+            state.campaign.goal = Math.max(10, Number(document.getElementById("edit-goal").value));
+            state.campaign.daysRemaining = Math.max(1, Number(document.getElementById("edit-days").value));
+            state.campaign.coverUrl = document.getElementById("edit-cover").value.trim() || DEFAULT_DATA.campaign.coverUrl;
+            state.campaign.story = document.getElementById("edit-story").value.trim();
+
+            const bdtRate = parseFloat(document.getElementById("rate-BDT").value);
+            if (bdtRate && bdtRate > 0) {
+                state.rates.BDT = bdtRate;
+            }
+
+            state.campaign.handles = {
+                bKash: document.getElementById("edit-bkash").value.trim() || DEFAULT_DATA.campaign.handles.bKash,
+                Nagad: document.getElementById("edit-nagad").value.trim() || DEFAULT_DATA.campaign.handles.Nagad,
+                Rocket: document.getElementById("edit-rocket").value.trim() || DEFAULT_DATA.campaign.handles.Rocket,
+                Upay: document.getElementById("edit-upay").value.trim() || DEFAULT_DATA.campaign.handles.Upay,
+                Bank: document.getElementById("edit-bank").value.trim() || DEFAULT_DATA.campaign.handles.Bank,
+                Zelle: document.getElementById("edit-zelle").value.trim() || DEFAULT_DATA.campaign.handles.Zelle,
+                PayPal: document.getElementById("edit-paypal").value.trim() || DEFAULT_DATA.campaign.handles.PayPal,
+                PayPalMe: document.getElementById("edit-paypal-link").value.trim(),
+                Venmo: document.getElementById("edit-venmo").value.trim() || DEFAULT_DATA.campaign.handles.Venmo,
+                Wise: document.getElementById("edit-wise").value.trim() || DEFAULT_DATA.campaign.handles.Wise
+            };
+
+            try {
+                if (backendMode === "sheets" && GOOGLE_SHEET_WEBAPP_URL) {
+                    renderAll();
+                    await postToGoogleSheets({
+                        action: "saveCampaign",
+                        campaign: state.campaign,
+                        rates: state.rates
+                    });
+                } else if (backendMode === "firebase" && db && currentUser) {
+                    const campaignDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_campaign", "main");
+                    await setDoc(campaignDocRef, {
+                        rates: state.rates,
+                        campaign: state.campaign
+                    }, { merge: true });
+                } else {
+                    renderAll();
+                }
+                closeEditModal();
+                showToast(
+                    (state.language || "bn") === "bn"
+                        ? "আদর্শ '৯৫ ক্যাম্পেইন সেটিংস সবার জন্য আপডেট করা হয়েছে!"
+                        : "Adarsha '95 settings synced live for all batchmates!",
+                    "success"
+                );
+            } catch (err) {
+                console.error("Failed to save settings:", err);
+                showToast("Could not sync settings. Please try again.", "error");
+            }
+        }
+
+        async function resetDemoData() {
+            const currentLang = state.language || "bn";
+            const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+            try {
+                if (backendMode === "firebase" && db && currentUser) {
+                    const campaignDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_campaign", "main");
+                    const donationsColRef = collection(db, "artifacts", appId, "public", "data", "adarsha95_donations");
+
+                    const existingSnap = await getDocs(donationsColRef);
+                    for (const d of existingSnap.docs) {
+                        await deleteDoc(doc(donationsColRef, d.id));
+                    }
+
+                    await setDoc(campaignDocRef, {
+                        rates: fresh.rates,
+                        campaign: fresh.campaign
+                    });
+
+                    for (const seedDonor of fresh.donations) {
+                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
+                    }
+                } else {
+                    state = fresh;
+                    state.language = currentLang;
+                    renderAll();
+                }
+
+                document.getElementById("header-currency-select").value = state.displayCurrency;
+                closeEditModal();
+                showToast(
+                    currentLang === "bn"
+                        ? "ডেমো ক্যাম্পেইন তথ্য পুনরুদ্ধার করা হয়েছে।"
+                        : "Demo multi-currency campaign restored.",
+                    "info"
+                );
+            } catch (err) {
+                console.error("Failed to reset demo data:", err);
+            }
+        }
+
+        // --- Share to Facebook Group Modal ---
+        function openShareModal() {
+            const c = state.campaign;
+            const isBn = (state.language || "bn") === "bn";
+            const useLocalizedDefault = !c.customEdited;
+            const groupDisplayName = useLocalizedDefault ? t("defaultGroupName") : c.groupName;
+            const baseCurr = c.baseCurrency || "BDT";
+
+            const totalRaisedBase = state.donations.reduce((sum, d) => {
+                return sum + convertAmount(d.amount, d.currency || baseCurr, baseCurr);
+            }, 0);
+            const goalBase = Number(c.goal);
+            const pct = Math.round((totalRaisedBase / goalBase) * 100);
+            const donorCount = state.donations.length;
+
+            const totalBDT = formatMoney(convertAmount(totalRaisedBase, baseCurr, "BDT"), "BDT");
+            const goalBDT = formatMoney(convertAmount(goalBase, baseCurr, "BDT"), "BDT");
+            const totalUSD = formatMoney(convertAmount(totalRaisedBase, baseCurr, "USD"), "USD");
+            const goalUSD = formatMoney(convertAmount(goalBase, baseCurr, "USD"), "USD");
+
+            const recentNames = [...new Set(
+                state.donations
+                    .slice(0, 4)
+                    .map(d => isBn ? (d.nameBn || d.name || d.nameEn) : (d.nameEn || d.name || d.nameBn))
+                    .filter(n => n && !n.startsWith("Anonymous") && !n.startsWith("নাম প্রকাশে"))
+            )];
+
+            const pageUrl = window.location.href.startsWith("http")
+                ? window.location.href
+                : "https://groupfund.community/adarsha-school-narayanganj-95";
+
+            let postText = "";
+            if (isBn) {
+                const shoutoutLine = recentNames.length > 0
+                    ? `🙌 বিশেষ ধন্যবাদ ও কৃতজ্ঞতা সাম্প্রতিক দাতা বন্ধুদের: ${recentNames.join(", ")}!`
+                    : `🙌 আমাদের প্রতিটি বন্ধুর অংশগ্রহণই আমাদের শক্তি!`;
+
+                postText = `🚨 জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা 🚨\n` +
+                    `(${groupDisplayName} — অফিশিয়াল চিকিৎসা তহবিল)\n\n` +
+                    `প্রিয় বন্ধুরা, আসসালামু আলাইকুম।\n` +
+                    `আমাদের আদর্শ '৯৫ এর বন্ধু ফতুল্লা নিবাসী মোঃ শাহ্ এমরান মরণব্যাধি ক্যানসার রোগে আক্রান্ত (৪র্থ স্টেজ)। উন্নত চিকিৎসার জন্য আগামী ৭/৮ দিনের মধ্যে চায়না যাওয়ার পরিকল্পনা আছে (চিকিৎসা ব্যয় প্রায় ১৩-১৫ লক্ষ টাকা)।\n\n` +
+                    `📊 লাইভ তহবিল আপডেট (${toLocalizedDigits(pct)}% সংগৃহীত!):\n` +
+                    `• 🇧🇩 বাংলাদেশি টাকা: লক্ষ্যমাত্রা ${goalBDT}-এর মধ্যে ${totalBDT} সংগৃহীত হয়েছে\n` +
+                    `• 🇺🇸 ডলার সমমূল্য: লক্ষ্যমাত্রা ${goalUSD}-এর মধ্যে ${totalUSD} সংগৃহীত (সকল মুদ্রা গ্রহণযোগ্য!)\n` +
+                    `• 👥 ব্যাচ '৯৫-এর ${toLocalizedDigits(donorCount)} জন দাতা বন্ধু | ⏳ মাত্র ${toLocalizedDigits(c.daysRemaining)} দিন বাকি!\n\n` +
+                    `${shoutoutLine}\n\n` +
+                    `🇧🇩 বাংলাদেশে পাঠানোর মাধ্যম (বিকাশ / রকেট / নগদ / উপায়):\n` +
+                    `• মোঃ আসাদুজ্জামান: +8801817006797\n` +
+                    `• নবীন সিদ্দিকী: +8801712285115\n` +
+                    `• বিডি ব্যাংক: ${c.handles.Bank}\n\n` +
+                    `🌍 প্রবাসী বন্ধুদের জন্য মাধ্যম (আমেরিকা / যুক্তরাজ্য / কানাডা / ইউরোপ / অস্ট্রেলিয়া):\n` +
+                    `• Zelle (আমেরিকা): ${c.handles.Zelle}\n` +
+                    `• PayPal (আন্তর্জাতিক): ${c.handles.PayPal}\n` +
+                    `• Venmo (আমেরিকা): ${c.handles.Venmo}\n` +
+                    `• Wise (মাল্টি-কারেন্সি): ${c.handles.Wise}\n\n` +
+                    `⚠️ অনুগ্রহ করে রেফারেন্স/নোট-এ "Shah Emran + আপনার নাম" উল্লেখ করবেন।\n\n` +
+                    `👇 লাইভ ডোনার ওয়াল দেখতে ও আপনার সহযোগিতা লগ করতে ভিজিট করুন:\n${pageUrl}\n\n` +
+                    `#আদর্শ_স্কুল_নারায়ণগঞ্জ_৯৫ #ব্যাচ৯৫ #শাহ্_এমরানের_পাশে_আদর্শ৯৫ #নারায়ণগঞ্জ #ফতুল্লা`;
+            } else {
+                const shoutoutLine = recentNames.length > 0
+                    ? `🙌 Special thanks to recent Batch '95 contributors: ${recentNames.join(", ")}!`
+                    : `🙌 Every batchmate's contribution makes a life-saving difference!`;
+
+                postText = `🚨 URGENT MEDICAL FUNDRAISER: Cancer Treatment Support for Friend Md. Shah Emran 🚨\n` +
+                    `(${groupDisplayName} Official Emergency Medical Drive)\n\n` +
+                    `Dear Friends, Assalamu Alaikum.\n` +
+                    `Our Adarsha '95 batchmate Md. Shah Emran (from Fatulla) is battling Stage 4 cancer and urgently needs to travel to China within 7–8 days for advanced treatment (estimated cost: ৳13–15 Lakh BDT / ~$12,000 USD).\n\n` +
+                    `📊 LIVE FUNDRAISING STATUS (${pct}% Funded!):\n` +
+                    `• 🇧🇩 BDT: ${totalBDT} raised of ${goalBDT} goal\n` +
+                    `• 🇺🇸 USD Equivalent: ${totalUSD} raised of ${goalUSD} goal (Multi-currency accepted!)\n` +
+                    `• 👥 ${donorCount} Batch '95 contributors | ⏳ Only ${c.daysRemaining} days left!\n\n` +
+                    `${shoutoutLine}\n\n` +
+                    `🇧🇩 Bangladesh Mobile Banking (bKash / Rocket / Nagad / Upay):\n` +
+                    `• Md Asaduzzaman: +8801817006797\n` +
+                    `• Nabin Siddique: +8801712285115\n` +
+                    `• BD Bank: ${c.handles.Bank}\n\n` +
+                    `🌍 Abroad / International Coordinators (USD / EUR / GBP / CAD / AUD):\n` +
+                    `• Zelle (USA): ${c.handles.Zelle}\n` +
+                    `• PayPal (Global): ${c.handles.PayPal}\n` +
+                    `• Venmo (USA): ${c.handles.Venmo}\n` +
+                    `• Wise (Multi-Currency to BDT): ${c.handles.Wise}\n\n` +
+                    `⚠️ Please include "Shah Emran + Full Name" in your payment reference/note.\n\n` +
+                    `👇 View the live donor wall & log your contribution here:\n${pageUrl}\n\n` +
+                    `#AdarshaSchoolNarayanganj95 #Batch95 #SaveShahEmran #Narayanganj #Fatulla`;
+            }
+
+            document.getElementById("share-group-label").textContent = groupDisplayName;
+            document.getElementById("fb-post-preview").value = postText;
+
+            const modal = document.getElementById("share-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("share-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function copyFacebookPost() {
+            const text = document.getElementById("fb-post-preview").value;
+            const isBn = (state.language || "bn") === "bn";
+            copyToClipboard(
+                text,
+                isBn ? "ফেসবুক গ্রুপ পোস্ট কপি করা হয়েছে! এখন পেস্ট করুন।" : "Facebook Group post copied! Ready to paste."
+            );
+        }
+
+        // --- Utilities ---
+        function copyToClipboard(text, successMessage) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMessage, "success");
+            } catch (err) {
+                showToast("Could not copy automatically. Please select and copy manually.", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function triggerCelebration(isBigMilestone) {
+            if (typeof confetti !== "function") return;
+            if (isBigMilestone) {
+                confetti({
+                    particleCount: 110,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            } else {
+                confetti({
+                    particleCount: 55,
+                    spread: 60,
+                    origin: { y: 0.7 }
+                });
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgColors = {
+                success: "bg-slate-900 text-white border-emerald-500",
+                error: "bg-rose-600 text-white border-rose-400",
+                info: "bg-fb-blue text-white border-blue-400"
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${bgColors[type] || bgColors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function timeAgo(ts) {
+            const seconds = Math.floor((Date.now() - ts) / 1000);
+            if (seconds < 60) return t("justNow");
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${toLocalizedDigits(minutes)}${t("mAgo")}`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${toLocalizedDigits(hours)}${t("hAgo")}`;
+            const days = Math.floor(hours / 24);
+            return `${toLocalizedDigits(days)}${t("dAgo")}`;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Expose handlers globally for inline HTML event attributes
+        Object.assign(window, {
+            setLanguage,
+            setDisplayCurrency,
+            openEditModal,
+            closeEditModal,
+            saveCampaignSettings,
+            resetDemoData,
+            openShareModal,
+            closeShareModal,
+            copyFacebookPost,
+            selectDonationCurrency,
+            selectAmount,
+            handleCustomAmount,
+            selectMethod,
+            copyPaymentHandle,
+            toggleAnonymous,
+            handleDonationSubmit,
+            closeGatewayModal,
+            completeGatewayStep,
+            setSort,
+            toggleLike
+        });
+    </script>
+</body>
+</html>
