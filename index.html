@@ -1104,18 +1104,13 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
         }
 
         // --- Google Sheets Backend Helpers ---
-        async function fetchFromGoogleSheets(isInitial = false) {
+        async function fetchFromGoogleSheets() {
             if (!GOOGLE_SHEET_WEBAPP_URL) return false;
             try {
                 const res = await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "GET" });
                 const data = await res.json();
                 if (data && data.status === "ok") {
-                    if (isInitial && (!data.donations || data.donations.length === 0)) {
-                        await postToGoogleSheets({
-                            action: "seedAll",
-                            donations: DEFAULT_DATA.donations
-                        });
-                    } else if (Array.isArray(data.donations) && data.donations.length > 0) {
+                    if (Array.isArray(data.donations) && data.donations.length > 0) {
                         state.donations = data.donations;
                     }
                     if (data.rates) {
@@ -1160,10 +1155,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
         async function initRealtimeBackend() {
             // 1. Prioritize Google Sheets Web App URL if configured (ideal for GitHub Pages)
             if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith("http")) {
-                const connected = await fetchFromGoogleSheets(true);
+                const connected = await fetchFromGoogleSheets();
                 if (connected) {
                     if (sheetsPollTimer) clearInterval(sheetsPollTimer);
-                    sheetsPollTimer = setInterval(() => fetchFromGoogleSheets(false), 12000);
+                    sheetsPollTimer = setInterval(() => fetchFromGoogleSheets(), 12000);
                     return;
                 }
             }
