@@ -121,16 +121,13 @@
                      alt="Campaign Cover" class="w-full h-full object-cover opacity-90">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent"></div>
                 
-                <!-- Facebook Group Badge -->
+                <!-- Campaign Badge -->
                 <div class="absolute top-4 left-4 sm:top-5 sm:left-6 flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/95 text-slate-800 shadow-md backdrop-blur-sm">
-                        <span class="w-2 h-2 rounded-full bg-fb-blue animate-pulse"></span>
-                        <span data-i18n="fbGroupLabel" class="text-slate-500 font-normal">ফেসবুক গ্রুপ:</span>
-                        <span id="display-group-name" class="text-fb-blue font-bold">আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫</span>
-                    </span>
-                    <span data-i18n="batchBadgePill" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/95 text-slate-950 shadow-md backdrop-blur-sm">
+                    <a href="https://eliaspathan.github.io/adarshaschholFundRise/"
+                       target="_blank" rel="noopener noreferrer" data-i18n="batchBadgePill"
+                       class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/95 text-slate-950 shadow-md backdrop-blur-sm">
                         আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫
-                    </span>
+                    </a>
                 </div>
 
                 <!-- Title Overlay on Bottom of Cover -->
@@ -607,7 +604,6 @@
                 brandTitleHtml: `আদর্শ <span class="text-emerald-600">'৯৫</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">গ্রুপফান্ড</span>`,
                 brandSubtitle: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
                 officialBadge: "ব্যাচ '৯৫ অফিশিয়াল তহবিল",
-                fbGroupLabel: "ফেসবুক গ্রুপ:",
                 batchBadgePill: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
                 defaultTitle: "জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)",
                 defaultGroupName: "আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫",
@@ -755,7 +751,6 @@
                 brandTitleHtml: `Adarsha <span class="text-emerald-600">'95</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">GroupFund</span>`,
                 brandSubtitle: "Adarsha School Narayanganj - Batch '95",
                 officialBadge: "Batch '95 Official Alumni Fundraiser",
-                fbGroupLabel: "FB Group:",
                 batchBadgePill: "Adarsha School Narayanganj - Batch '95",
                 defaultTitle: "Emergency Medical Fund: Cancer Treatment Support for Friend Md. Shah Emran (Adarsha '95)",
                 defaultGroupName: "Adarsha School Narayanganj-95",
@@ -1290,7 +1285,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             const c = state.campaign;
             const useLocalizedDefault = !c.customEdited;
             document.getElementById("display-title").textContent = useLocalizedDefault ? t("defaultTitle") : c.title;
-            document.getElementById("display-group-name").textContent = useLocalizedDefault ? t("defaultGroupName") : c.groupName;
             document.getElementById("display-organizer").textContent = useLocalizedDefault ? t("defaultOrganizer") : c.organizer;
             document.getElementById("display-story").textContent = useLocalizedDefault ? t("defaultStory") : c.story;
             document.getElementById("display-days").textContent = toLocalizedDigits(c.daysRemaining);
