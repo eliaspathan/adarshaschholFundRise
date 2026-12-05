@@ -970,6 +970,8 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             donations: []
         };
 
+        const DEMO_DONATION_IDS = new Set(["d1", "d2", "d3", "d4", "d5", "d6"]);
+
         // --- App State (In-Memory + Google Sheets / Firebase Sync) ---
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
         let selectedDonationCurrency = "BDT";
@@ -1019,8 +1021,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 const res = await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "GET" });
                 const data = await res.json();
                 if (data && data.status === "ok") {
-                    if (Array.isArray(data.donations) && data.donations.length > 0) {
-                        state.donations = data.donations;
+                    if (Array.isArray(data.donations)) {
+                        state.donations = data.donations.filter(
+                            donation => !DEMO_DONATION_IDS.has(donation.id)
+                        );
                     }
                     if (data.rates) {
                         state.rates = { ...DEFAULT_RATES, ...data.rates };
@@ -1138,7 +1142,9 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     snapshot.forEach((docSnap) => {
                         liveDonations.push({ id: docSnap.id, ...docSnap.data() });
                     });
-                    state.donations = liveDonations;
+                    state.donations = liveDonations.filter(
+                        donation => !DEMO_DONATION_IDS.has(donation.id)
+                    );
                     renderProgress();
                     renderDonorFeed();
                     updateSyncStatus("firebase");
