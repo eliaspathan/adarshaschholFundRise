@@ -41,46 +41,67 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+    <!-- Top Navigation Bar (Deep Emerald & Gold Alumni Crest Theme) -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 text-white border-b border-emerald-800/60 shadow-lg">
+        <!-- Top Gold & Emerald Accent Bar -->
+        <div class="h-1 w-full bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-300"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-17 sm:h-18 flex items-center justify-between gap-3">
+            <!-- Left: Alumni Crest & School Identity -->
+            <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                <div class="relative shrink-0 w-11 h-12 sm:w-12 sm:h-13 rounded-xl bg-white p-0.5 shadow-md border border-amber-300/80 overflow-hidden flex items-center justify-center" title="আদর্শ স্কুল নারায়ণগঞ্জ">
+                    <svg viewBox="0 0 120 135" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adarsha School Narayanganj Logo">
+                        <rect x="2" y="2" width="116" height="131" rx="8" fill="#FFFFFF" stroke="#286D67" stroke-width="4"/>
+                        <rect x="6" y="6" width="108" height="19" rx="3" fill="#8C141A"/>
+                        <circle cx="60" cy="40" r="12" fill="none" stroke="#8C141A" stroke-width="2.5"/>
+                        <text x="60" y="44" text-anchor="middle" fill="#8C141A" font-size="11" font-weight="bold">بسم الله</text>
+                        <path d="M12 52 Q36 66 60 60 Q84 66 108 52 L108 86 Q84 96 60 90 Q36 96 12 86 Z" fill="#286D67"/>
+                        <rect x="21" y="67" width="78" height="15" rx="5" fill="#FFFFFF"/>
+                        <text x="60" y="78" text-anchor="middle" fill="#8C141A" font-size="10.5" font-weight="bold">رَبِّ زِدْنِي عِلْمًا</text>
+                        <path d="M12 91 Q36 103 60 97 Q84 103 108 91 L108 117 Q84 126 60 131 Q36 126 12 117 Z" fill="#286D67"/>
+                        <rect x="17" y="102" width="34" height="12" rx="3" fill="#FFFFFF"/>
+                        <text x="34" y="111" text-anchor="middle" fill="#8C141A" font-size="8.5" font-weight="bold">আদর্শ</text>
+                        <rect x="69" y="102" width="34" height="12" rx="3" fill="#FFFFFF"/>
+                        <text x="86" y="111" text-anchor="middle" fill="#8C141A" font-size="8.5" font-weight="bold">স্কুল</text>
+                        <rect x="35" y="116" width="50" height="11" rx="3" fill="#FFFFFF"/>
+                        <text x="60" y="124.5" text-anchor="middle" fill="#8C141A" font-size="7.5" font-weight="bold">নারায়ণগঞ্জ</text>
                     </svg>
+                    <span class="absolute -bottom-0.5 -right-0.5 px-1 py-0.2 rounded-tl-md bg-amber-400 text-slate-950 text-[8px] font-black leading-tight shadow-2xs">'95</span>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span id="brand-title" class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">আদর্শ <span class="text-emerald-600">'৯৫</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">গ্রুপফান্ড</span></span>
-                        <span data-i18n="officialBadge" class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">ব্যাচ '৯৫ অফিশিয়াল তহবিল</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="brand-title" class="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">আদর্শ <span class="text-amber-300">'৯৫</span> <span class="hidden md:inline text-emerald-500/70 font-normal">•</span> <span class="hidden md:inline text-emerald-300">গ্রুপফান্ড</span></span>
+                        <span data-i18n="officialBadge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                            ★ ব্যাচ '৯৫ অফিশিয়াল তহবিল
+                        </span>
                     </div>
-                    <p id="brand-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫</p>
+                    <p id="brand-subtitle" class="text-[11px] text-emerald-200/80 font-medium leading-tight truncate">আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <!-- Right: Sync Status, Language, Currency & Primary Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- Live Cloud / Google Sheet Sync Status Indicator -->
-                <div id="sync-status-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700" title="Real-Time Shared Database">
+                <div id="sync-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-900/70 border border-emerald-700/80 text-[11px] font-bold text-emerald-200" title="Real-Time Shared Database">
                     <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span id="sync-status-text">সংযুক্ত হচ্ছে...</span>
                 </div>
 
                 <!-- Bilingual Language Toggle (বাংলা / EN) -->
-                <div class="inline-flex items-center bg-slate-100 border border-slate-200/90 rounded-xl p-0.5" role="group" aria-label="Language Switcher">
-                    <button type="button" id="lang-btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-2xs">
+                <div class="inline-flex items-center bg-white/10 border border-white/15 rounded-xl p-0.5 backdrop-blur-xs" role="group" aria-label="Language Switcher">
+                    <button type="button" id="lang-btn-bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow-2xs">
                         বাংলা
                     </button>
-                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-emerald-100 hover:text-white">
                         EN
                     </button>
                 </div>
 
                 <!-- Display Currency Switcher -->
-                <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200/80 rounded-xl px-2 sm:px-2.5 py-1.5">
-                    <span data-i18n="viewIn" class="hidden lg:inline text-[11px] font-bold uppercase tracking-wider text-slate-500">মুদ্রা:</span>
+                <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-xl px-2 sm:px-2.5 py-1.5 backdrop-blur-xs">
+                    <span data-i18n="viewIn" class="hidden xl:inline text-[11px] font-bold uppercase tracking-wider text-emerald-200">মুদ্রা:</span>
                     <select id="header-currency-select" onchange="setDisplayCurrency(this.value)" aria-label="Display Currency"
-                        class="bg-transparent text-xs sm:text-sm font-extrabold text-slate-800 focus:outline-none cursor-pointer pr-0.5">
+                        class="bg-transparent text-xs sm:text-sm font-extrabold text-white focus:outline-none cursor-pointer pr-0.5 [&>option]:text-slate-900">
                         <option value="BDT">🇧🇩 BDT (৳)</option>
                         <option value="USD">🇺🇸 USD ($)</option>
                         <option value="EUR">🇪🇺 EUR (€)</option>
@@ -91,15 +112,22 @@
                     </select>
                 </div>
 
-                <button onclick="openEditModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
-                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <!-- Manual Cash Entry Button -->
+                <button type="button" onclick="openCashModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-bold text-emerald-100 bg-emerald-700/75 hover:bg-emerald-600/90 border border-emerald-400/40 rounded-xl shadow-xs transition cursor-pointer">
+                    <span>💵</span>
+                    <span data-i18n="cashEntryBtn" class="hidden md:inline">নগদ এন্ট্রি</span>
+                    <span data-i18n="cashEntryShort" class="md:hidden">নগদ</span>
+                </button>
+
+                <button onclick="openEditModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-100 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl transition cursor-pointer">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                     <span data-i18n="editCampaign" class="hidden sm:inline">ক্যাম্পেইন এডিট</span>
                     <span data-i18n="editShort" class="sm:hidden">এডিট</span>
                 </button>
-                <button onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-fb-blue hover:bg-fb-dark rounded-xl shadow-sm transition cursor-pointer">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <button onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 rounded-xl shadow-md transition cursor-pointer">
+                    <svg class="w-4 h-4 text-fb-blue" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                     </svg>
                     <span data-i18n="shareFb" class="hidden sm:inline">FB গ্রুপে শেয়ার</span>
@@ -112,59 +140,127 @@
     <!-- Main Container -->
     <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
         
-        <!-- Campaign Hero Banner Card -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden mb-6">
-            <!-- Cover Image -->
-            <div class="relative h-48 sm:h-64 md:h-72 w-full bg-slate-800 overflow-hidden">
-                <img id="display-cover" src="header1.png"
-                     onerror="this.src='https://placehold.co/1200x400/1877F2/FFFFFF?text=Community+Fundraiser'"
-                     alt="Campaign Cover" class="w-full h-full object-cover opacity-90">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent"></div>
-                
-                <!-- Campaign Badge -->
-                <div class="absolute top-4 left-4 sm:top-5 sm:left-6 flex flex-wrap items-center gap-2">
-                    <a href="https://eliaspathan.github.io/adarshaschholFundRise/"
-                       target="_blank" rel="noopener noreferrer" data-i18n="batchBadgePill"
-                       class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/95 text-slate-950 shadow-md backdrop-blur-sm">
-                        আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫
-                    </a>
-                </div>
+        <!-- Campaign Hero Banner Card (Split Editorial Layout with Bold Dark Emerald Header Card) -->
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden mb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left 7 Cols: Deep Emerald Campaign Headline & Urgent Appeal Panel -->
+                <div class="lg:col-span-7 bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Decorative Subtle Radial Glow -->
+                    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
 
-                <!-- Title Overlay on Bottom of Cover -->
-                <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                    <h1 id="display-title" class="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-sm">
-                        জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)
-                    </h1>
-                </div>
-            </div>
-
-            <!-- Organizer & Quick Meta Bar -->
-            <div class="px-4 sm:px-6 py-4 bg-white flex flex-wrap items-center justify-between gap-4 border-b border-slate-100">
-                <div class="flex items-center">
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span data-i18n="organizedBy" class="text-xs text-slate-500">সংগ্রাহক:</span>
-                            <span id="display-organizer" class="text-sm font-bold text-slate-900">আদর্শ '৯৫ ব্যাচ কমিটি</span>
-                            <svg class="w-4 h-4 text-fb-blue" fill="currentColor" viewBox="0 0 20 20" title="Verified Batch Admin">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
+                    <div class="relative z-10">
+                        <!-- Top Badges Row -->
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40">
+                                <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+                                <span data-i18n="urgentAppealPill">জরুরি চিকিৎসা সহায়তা</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-100 border border-white/15">
+                                <span data-i18n="fbGroupLabel" class="text-emerald-300/80 font-normal">ফেসবুক গ্রুপ:</span>
+                                <span id="display-group-name" class="text-amber-300 font-bold">আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫</span>
+                            </span>
                         </div>
-                        <p data-i18n="organizerSub" class="text-xs text-slate-500">সংগৃহীত অর্থের ১০০% সরাসরি বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসায় ব্যয় হবে</p>
+
+                        <!-- Main Campaign Headline -->
+                        <h1 id="display-title" class="text-xl sm:text-2xl md:text-[26px] font-extrabold text-white leading-snug tracking-tight mb-5">
+                            জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)
+                        </h1>
+                    </div>
+
+                    <!-- Bottom Organizer & Countdown Bar inside Dark Hero -->
+                    <div class="relative z-10 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-sm border-2 border-amber-300 overflow-hidden flex items-center justify-center shrink-0" id="organizer-avatar" title="আদর্শ স্কুল নারায়ণগঞ্জ">
+                                <svg viewBox="0 0 120 135" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adarsha School Narayanganj Crest">
+                                    <rect x="2" y="2" width="116" height="131" rx="8" fill="#FFFFFF" stroke="#286D67" stroke-width="4"/>
+                                    <rect x="6" y="6" width="108" height="19" rx="3" fill="#8C141A"/>
+                                    <circle cx="60" cy="40" r="12" fill="none" stroke="#8C141A" stroke-width="2.5"/>
+                                    <text x="60" y="44" text-anchor="middle" fill="#8C141A" font-size="11" font-weight="bold">بسم الله</text>
+                                    <path d="M12 52 Q36 66 60 60 Q84 66 108 52 L108 86 Q84 96 60 90 Q36 96 12 86 Z" fill="#286D67"/>
+                                    <rect x="21" y="67" width="78" height="15" rx="5" fill="#FFFFFF"/>
+                                    <text x="60" y="78" text-anchor="middle" fill="#8C141A" font-size="10.5" font-weight="bold">رَبِّ زِدْنِي عِلْمًا</text>
+                                    <path d="M12 91 Q36 103 60 97 Q84 103 108 91 L108 117 Q84 126 60 131 Q36 126 12 117 Z" fill="#286D67"/>
+                                    <rect x="17" y="102" width="34" height="12" rx="3" fill="#FFFFFF"/>
+                                    <text x="34" y="111" text-anchor="middle" fill="#8C141A" font-size="8.5" font-weight="bold">আদর্শ</text>
+                                    <rect x="69" y="102" width="34" height="12" rx="3" fill="#FFFFFF"/>
+                                    <text x="86" y="111" text-anchor="middle" fill="#8C141A" font-size="8.5" font-weight="bold">স্কুল</text>
+                                    <rect x="35" y="116" width="50" height="11" rx="3" fill="#FFFFFF"/>
+                                    <text x="60" y="124.5" text-anchor="middle" fill="#8C141A" font-size="7.5" font-weight="bold">নারায়ণগঞ্জ</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-emerald-100">
+                                    <span data-i18n="organizedBy">সংগ্রাহক:</span> <span id="display-organizer" class="text-white font-bold">আদর্শ '৯৫ ব্যাচ কমিটি</span>
+                                </p>
+                                <p data-i18n="organizerSub" class="text-[11px] text-emerald-300/85">সংগৃহীত অর্থের ১০০% সরাসরি বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসায় ব্যয় হবে</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-200 border border-amber-400/30 font-extrabold">
+                                ⏳ <span id="display-days">৮</span> <span data-i18n="daysLeft">দিন বাকি</span>
+                            </span>
+                            <span data-i18n="bdAbroadBadge" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-emerald-400/15 text-emerald-200 border border-emerald-400/30 font-bold">
+                                দেশ ও বিদেশ থেকে সংগ্রহ
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-4 text-xs sm:text-sm">
-                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-semibold border border-rose-200/80">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span><strong id="display-days">8</strong> <span data-i18n="daysLeft">দিন বাকি</span></span>
-                    </div>
-                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-semibold">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span data-i18n="bdAbroadBadge">দেশ ও বিদেশ থেকে সংগ্রহ</span>
+                <!-- Right 5 Cols: Minimalist Abstract Donation Graphic -->
+                <div class="lg:col-span-5 relative min-h-[220px] sm:min-h-[260px] bg-[#FAF8F5] flex items-center justify-center overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-100">
+                    <!-- Hidden img kept so Edit Campaign URL still works seamlessly if user ever pastes a custom photo URL -->
+                    <img id="display-cover" src="" alt="Campaign Cover" class="hidden w-full h-full object-cover">
+
+                    <!-- Simple Minimalist Abstract Donation Illustration (Emerald & Gold) -->
+                    <svg id="abstract-hero-svg" viewBox="0 0 600 440" class="w-full h-full max-h-[290px] p-4" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract Giving & Community Care Illustration">
+                        <defs>
+                            <linearGradient id="goldHand" x1="120" y1="80" x2="290" y2="195" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#E5C158"/>
+                            </linearGradient>
+                            <linearGradient id="emeraldHand" x1="220" y1="270" x2="475" y2="220" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#065F46"/>
+                                <stop offset="100%" stop-color="#10B981"/>
+                            </linearGradient>
+                            <linearGradient id="heartLeft" x1="255" y1="190" x2="305" y2="265" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#EA580C"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                            <linearGradient id="heartRight" x1="295" y1="190" x2="345" y2="265" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Subtle Soft Circle Backdrop -->
+                        <circle cx="300" cy="215" r="155" fill="#F3EFEA" opacity="0.65"/>
+
+                        <!-- Top-Left Abstract Giving Hand -->
+                        <path d="M128 96 C188 90, 245 112, 286 168 C293 178, 288 186, 277 182 C249 170, 224 148, 198 142 C214 159, 225 178, 228 193 C229 199, 222 202, 217 197 C185 166, 146 144, 128 96 Z" fill="url(#goldHand)"/>
+
+                        <!-- Center Overlapping Abstract Heart -->
+                        <path d="M300 206 C286 184, 254 188, 254 214 C254 238, 284 256, 300 272 C312 256, 318 236, 300 206 Z" fill="url(#heartLeft)" opacity="0.92"/>
+                        <path d="M300 206 C314 184, 346 188, 346 214 C346 238, 316 256, 300 272 C288 256, 282 236, 300 206 Z" fill="url(#heartRight)" opacity="0.88"/>
+
+                        <!-- Bottom-Right Abstract Receiving / Supporting Hand -->
+                        <path d="M472 224 C412 218, 360 246, 322 276 C315 281, 320 290, 330 288 C358 282, 386 266, 412 264 C392 284, 356 304, 316 306 C276 308, 246 292, 226 278 C219 273, 212 280, 217 287 C248 330, 304 348, 364 334 C422 320, 466 276, 472 224 Z" fill="url(#emeraldHand)"/>
+
+                        <!-- Minimalist Sparkles & Dots -->
+                        <circle cx="298" cy="142" r="4.5" fill="#E5C158"/>
+                        <circle cx="316" cy="176" r="3" fill="#D4AF37"/>
+                        <path d="M315 104 V114 M315 122 V132 M301 118 H311 M319 118 H329" stroke="#E5C158" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M335 144 L339 150 M346 160 L350 166 M324 162 L330 158 M340 152 L346 148 M344 143 L341 149 M335 161 L332 167" stroke="#E5C158" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                        <span data-i18n="batchBadgePill" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-sm">
+                            আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫
+                        </span>
+                        <button type="button" onclick="scrollToDonate()" data-i18n="verifiedDrivePill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-500 shadow-md transition transform active:scale-95 cursor-pointer">
+                            ❤️ এখনই অনুদান দিন
+                        </button>
                     </div>
                 </div>
             </div>
@@ -183,7 +279,7 @@
                             <div class="flex flex-wrap items-baseline gap-2">
                                 <span id="display-raised" class="text-3xl sm:text-4xl font-extrabold text-slate-900">৳0</span>
                                 <span class="text-sm text-slate-500 font-medium">
-                                    <span data-i18n="raisedOf">সংগৃহীত হয়েছে • লক্ষ্যমাত্রা</span> <strong id="display-goal" class="text-slate-800">৳5,00,000 BDT</strong>
+                                    <span data-i18n="raisedOf">সংগৃহীত হয়েছে • লক্ষ্যমাত্রা</span> <strong id="display-goal" class="text-slate-800">৳15,00,000 BDT</strong>
                                 </span>
                             </div>
                             <p id="display-secondary-total" class="text-xs text-slate-500 font-medium mt-0.5">
@@ -234,11 +330,14 @@
             </div>
 
             <!-- Right Column: Multi-Currency Donation & Payment Gateway Card (5 cols) -->
-            <div class="lg:col-span-5 lg:sticky lg:top-22 space-y-6">
-                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80">
-                    <div class="flex items-center justify-between mb-4">
+            <div id="donate-section" class="lg:col-span-5 lg:sticky lg:top-22 space-y-6">
+                <div id="donate-card" class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 transition-all duration-500">
+                    <div class="flex items-center justify-between gap-2 mb-4">
                         <h2 data-i18n="supportTitle" class="text-lg font-extrabold text-slate-900">বন্ধুর পাশে দাঁড়ান</h2>
-                        <span data-i18n="bdAbroadShort" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">দেশ ও বিদেশ গ্রহণযোগ্য</span>
+                        <button type="button" onclick="openCashModal()" class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">
+                            <span>💵</span>
+                            <span data-i18n="cashPillBtn">নগদ জমা লগ করুন</span>
+                        </button>
                     </div>
 
                     <!-- Step 1: Currency & Amount -->
@@ -352,14 +451,22 @@
                     <span id="donor-count-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-fb-light text-fb-blue">0</span>
                 </div>
                 
-                <!-- Sort Tabs -->
-                <div class="inline-flex rounded-xl bg-slate-100 p-1">
-                    <button onclick="setSort('recent')" id="sort-recent" data-i18n="sortRecent" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer">
-                        সর্বশেষ অনুদান
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Quick Manual Cash Entry Button on Donor Wall -->
+                    <button type="button" onclick="openCashModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition cursor-pointer">
+                        <span>💵</span>
+                        <span data-i18n="addCashWallBtn">+ নগদ অনুদান যোগ করুন</span>
                     </button>
-                    <button onclick="setSort('top')" id="sort-top" data-i18n="sortTop" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                        সর্বোচ্চ অনুদান
-                    </button>
+
+                    <!-- Sort Tabs -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                        <button onclick="setSort('recent')" id="sort-recent" data-i18n="sortRecent" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer">
+                            সর্বশেষ অনুদান
+                        </button>
+                        <button onclick="setSort('top')" id="sort-top" data-i18n="sortTop" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                            সর্বোচ্চ অনুদান
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -408,6 +515,87 @@
         </div>
     </div>
 
+    <!-- MODAL: Manual Cash Contribution Entry -->
+    <div id="cash-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 flex items-center justify-between text-white bg-gradient-to-r from-emerald-800 to-teal-700">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg">
+                        💵
+                    </div>
+                    <div>
+                        <h3 data-i18n="cashModalTitle" class="font-extrabold text-base leading-tight">নগদ (Cash) অনুদান এন্ট্রি</h3>
+                        <p data-i18n="cashModalSub" class="text-[11px] text-emerald-100">সরাসরি হাতে নগদ অর্থ প্রদানকারী বন্ধুর তথ্য লগ করুন</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCashModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="submitCashEntry(event)" class="p-6 space-y-3.5">
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label data-i18n="cashCurrLabel" class="block text-xs font-bold text-slate-700 mb-1">মুদ্রা</label>
+                        <select id="cash-currency" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <option value="BDT">৳ BDT</option>
+                            <option value="USD">$ USD</option>
+                            <option value="EUR">€ EUR</option>
+                            <option value="GBP">£ GBP</option>
+                            <option value="CAD">C$ CAD</option>
+                            <option value="AUD">A$ AUD</option>
+                            <option value="INR">₹ INR</option>
+                        </select>
+                    </div>
+                    <div class="col-span-2">
+                        <label data-i18n="cashAmtLabel" class="block text-xs font-bold text-slate-700 mb-1">নগদ জমার পরিমাণ *</label>
+                        <input type="number" id="cash-amount" min="1" step="any" required placeholder="5000"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label data-i18n="cashDonorLabel" class="block text-xs font-bold text-slate-700">দাতা বন্ধুর নাম *</label>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                            <input type="checkbox" id="cash-anon-checkbox" onchange="toggleCashAnonymous(this.checked)" class="rounded text-emerald-600 focus:ring-emerald-600">
+                            <span data-i18n="postAnon">নাম গোপন রাখুন</span>
+                        </label>
+                    </div>
+                    <input type="text" id="cash-donor-name" required placeholder="যেমন: কামরুল হাসান (আদর্শ '৯৫)"
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <div>
+                    <label data-i18n="cashReceiverLabel" class="block text-xs font-bold text-slate-700 mb-1">নগদ গ্রহণকারীর নাম (যার হাতে জমা দেওয়া হয়েছে)</label>
+                    <input type="text" id="cash-received-by" placeholder="যেমন: মোঃ আসাদুজ্জামান / নবীন সিদ্দিকী"
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <div>
+                    <label data-i18n="batchMetaLabel" class="block text-xs font-bold text-slate-700 mb-1">ঠিকানা (ঐচ্ছিক)</label>
+                    <input type="text" id="cash-address" placeholder="যেমন: ফতুল্লা, নারায়ণগঞ্জ"
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <div>
+                    <label data-i18n="messageLabel" class="block text-xs font-bold text-slate-700 mb-1">শাহ্ এমরানের জন্য দোয়া বা বার্তা (ঐচ্ছিক)</label>
+                    <textarea id="cash-message" rows="2" placeholder="বন্ধু শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 resize-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeCashModal()" data-i18n="cancelBtn" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        বাতিল
+                    </button>
+                    <button type="submit" id="cash-submit-btn" data-i18n="cashSaveBtn" class="flex-2 py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                        💵 নগদ অনুদান সংরক্ষণ করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL 1: Edit Campaign Settings Modal -->
     <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
@@ -430,7 +618,7 @@
                         <input type="text" id="edit-group" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
                     </div>
                     <div>
-                        <label data-i18n="editOrgLabel" class="block text-xs font-bold text-slate-700 mb-1">আয়োজক / কমিটির নাম</label>
+                        <label data-i18n="editOrgLabel" class="block text-xs font-bold text-slate-700 mb-1">সংগ্রাহক / কমিটির নাম</label>
                         <input type="text" id="edit-organizer" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-fb-blue focus:outline-none">
                     </div>
                 </div>
@@ -601,9 +789,12 @@
         const I18N = {
             bn: {
                 pageTitle: "আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫ | গ্রুপফান্ড",
-                brandTitleHtml: `আদর্শ <span class="text-emerald-600">'৯৫</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">গ্রুপফান্ড</span>`,
+                brandTitleHtml: `আদর্শ <span class="text-amber-300">'৯৫</span> <span class="hidden md:inline text-emerald-500/70 font-normal">•</span> <span class="hidden md:inline text-emerald-300">গ্রুপফান্ড</span>`,
                 brandSubtitle: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
-                officialBadge: "ব্যাচ '৯৫ অফিশিয়াল তহবিল",
+                officialBadge: "★ ব্যাচ '৯৫ অফিশিয়াল তহবিল",
+                urgentAppealPill: "জরুরি চিকিৎসা সহায়তা",
+                verifiedDrivePill: "❤️ এখনই অনুদান দিন",
+                fbGroupLabel: "ফেসবুক গ্রুপ:",
                 batchBadgePill: "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫",
                 defaultTitle: "জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা (আদর্শ '৯৫)",
                 defaultGroupName: "আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫",
@@ -625,6 +816,17 @@
   - PayPal: me.elias.pathan@gmail.com
   - অথবা Venmo / Wise-এর মাধ্যমে পাঠান—প্রবাসীদের সকল অর্থ সরাসরি শাহ্ এমরানের চিকিৎসার জন্য বাংলাদেশে পাঠানো হবে। অনুগ্রহ করে রেফারেন্সে "Shah Emran + আপনার নাম" লিখুন এবং এখানে আপনার অনুদানটি লগ করুন। 🤲💚`,
                 viewIn: "মুদ্রা:",
+                cashEntryBtn: "নগদ এন্ট্রি",
+                cashEntryShort: "নগদ",
+                cashPillBtn: "নগদ জমা লগ করুন",
+                addCashWallBtn: "+ নগদ অনুদান যোগ করুন",
+                cashModalTitle: "নগদ (Cash) অনুদান এন্ট্রি",
+                cashModalSub: "সরাসরি হাতে নগদ অর্থ প্রদানকারী বন্ধুর তথ্য লগ করুন",
+                cashCurrLabel: "মুদ্রা",
+                cashAmtLabel: "নগদ জমার পরিমাণ *",
+                cashDonorLabel: "দাতা বন্ধুর নাম *",
+                cashReceiverLabel: "নগদ গ্রহণকারীর নাম (যার হাতে জমা দেওয়া হয়েছে)",
+                cashSaveBtn: "💵 নগদ অনুদান সংরক্ষণ করুন",
                 editCampaign: "ক্যাম্পেইন এডিট",
                 editShort: "এডিট",
                 shareFb: "FB গ্রুপে শেয়ার",
@@ -690,7 +892,7 @@
                 editModalTitle: "ক্যাম্পেইন তথ্য পরিবর্তন করুন",
                 editTitleLabel: "ক্যাম্পেইনের শিরোনাম",
                 editGroupLabel: "ফেসবুক গ্রুপের নাম",
-                editOrgLabel: "আয়োজক / কমিটির নাম",
+                editOrgLabel: "সংগ্রাহক / কমিটির নাম",
                 editBaseCurrLabel: "মূল মুদ্রা",
                 editGoalLabel: "লক্ষ্যমাত্রা",
                 editDaysLabel: "বাকি দিন",
@@ -713,6 +915,7 @@
                 cancelBtn: "বাতিল",
                 saveChangesBtn: "পরিবর্তন সংরক্ষণ করুন",
                 methods: {
+                    Cash: "নগদ (Cash)",
                     bKash: "বিকাশ",
                     Nagad: "নগদ",
                     Rocket: "রকেট",
@@ -748,9 +951,12 @@
             },
             en: {
                 pageTitle: "Adarsha School Narayanganj-95 | GroupFund",
-                brandTitleHtml: `Adarsha <span class="text-emerald-600">'95</span> <span class="hidden md:inline text-slate-400 font-normal">|</span> <span class="hidden md:inline text-fb-blue">GroupFund</span>`,
+                brandTitleHtml: `Adarsha <span class="text-amber-300">'95</span> <span class="hidden md:inline text-emerald-500/70 font-normal">•</span> <span class="hidden md:inline text-emerald-300">GroupFund</span>`,
                 brandSubtitle: "Adarsha School Narayanganj - Batch '95",
-                officialBadge: "Batch '95 Official Alumni Fundraiser",
+                officialBadge: "★ Batch '95 Official Alumni Fundraiser",
+                urgentAppealPill: "Urgent Medical Appeal",
+                verifiedDrivePill: "❤️ Donate Now",
+                fbGroupLabel: "FB Group:",
                 batchBadgePill: "Adarsha School Narayanganj - Batch '95",
                 defaultTitle: "Emergency Medical Fund: Cancer Treatment Support for Friend Md. Shah Emran (Adarsha '95)",
                 defaultGroupName: "Adarsha School Narayanganj-95",
@@ -772,11 +978,22 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
   - PayPal: me.elias.pathan@gmail.com
   - Or send via Venmo / Wise—all overseas collections go directly toward Shah Emran's China treatment fund. Please mention "Shah Emran + Your Name" in the memo and log your contribution here so the whole batch can track our progress together. 🤲💚`,
                 viewIn: "View in:",
+                cashEntryBtn: "Cash Entry",
+                cashEntryShort: "Cash",
+                cashPillBtn: "Log Cash Entry",
+                addCashWallBtn: "+ Add Cash Entry",
+                cashModalTitle: "Manual Cash Contribution Entry",
+                cashModalSub: "Record an in-person cash donation to the Donor Wall & Google Sheet",
+                cashCurrLabel: "Currency",
+                cashAmtLabel: "Cash Amount *",
+                cashDonorLabel: "Donor Friend's Name *",
+                cashReceiverLabel: "Collected By (Coordinator who received cash)",
+                cashSaveBtn: "💵 Save Cash Entry",
                 editCampaign: "Edit Campaign",
                 editShort: "Edit",
                 shareFb: "Share to FB Group",
                 shareShort: "Share",
-                organizedBy: "Organized by",
+                organizedBy: "Collector:",
                 organizerSub: "100% of contributions go directly to Md. Shah Emran's cancer treatment",
                 daysLeft: "days left",
                 bdAbroadBadge: "BD & Abroad Collection",
@@ -837,7 +1054,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 editModalTitle: "Customize Adarsha '95 Campaign",
                 editTitleLabel: "Campaign Title",
                 editGroupLabel: "Facebook Group Name",
-                editOrgLabel: "Organizer / Committee Name",
+                editOrgLabel: "Collector / Committee Name",
                 editBaseCurrLabel: "Base Currency",
                 editGoalLabel: "Goal Amount",
                 editDaysLabel: "Days Remaining",
@@ -860,6 +1077,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 cancelBtn: "Cancel",
                 saveChangesBtn: "Save Changes",
                 methods: {
+                    Cash: "Cash",
                     bKash: "bKash",
                     Nagad: "Nagad",
                     Rocket: "Rocket",
@@ -931,7 +1149,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             { id: "Wise", label: "Wise", group: "ABROAD" }
         ];
 
-        // --- Default Campaign Data for Adarsha School Narayanganj-95 ---
+        // --- Default Seed Data for Adarsha School Narayanganj-95 ---
         const DEFAULT_DATA = {
             language: "bn",
             displayCurrency: "BDT",
@@ -942,9 +1160,9 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 groupName: I18N.bn.defaultGroupName,
                 organizer: I18N.bn.defaultOrganizer,
                 baseCurrency: "BDT",
-                goal: 500000,
+                goal: 1500000,
                 daysRemaining: 8,
-                coverUrl: "header1.png",
+                coverUrl: "",
                 story: I18N.bn.defaultStory,
                 handles: {
                     bKash: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
@@ -962,8 +1180,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             donations: []
         };
 
-        const DEMO_DONATION_IDS = new Set(["d1", "d2", "d3", "d4", "d5", "d6"]);
-
         // --- App State (In-Memory + Google Sheets / Firebase Sync) ---
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
         let selectedDonationCurrency = "BDT";
@@ -980,6 +1196,158 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
         let sheetsPollTimer = null;
         const appId = typeof __app_id !== "undefined" ? __app_id : "adarsha-95-groupfund";
 
+        function scrollToDonate() {
+            const target = document.getElementById("donate-section");
+            const card = document.getElementById("donate-card");
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            if (card) {
+                card.classList.add("ring-4", "ring-emerald-500/50");
+                setTimeout(() => {
+                    card.classList.remove("ring-4", "ring-emerald-500/50");
+                }, 1400);
+            }
+            setTimeout(() => {
+                document.getElementById("custom-amount")?.focus({ preventScroll: true });
+            }, 500);
+        }
+
+        // --- Manual Cash Entry Modal Functions ---
+        function openCashModal() {
+            const modal = document.getElementById("cash-modal");
+            const currSelect = document.getElementById("cash-currency");
+            if (currSelect) {
+                currSelect.value = state.displayCurrency || "BDT";
+            }
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                document.getElementById("cash-amount")?.focus();
+            }, 100);
+        }
+
+        function closeCashModal() {
+            const modal = document.getElementById("cash-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleCashAnonymous(isAnon) {
+            const nameInput = document.getElementById("cash-donor-name");
+            if (!nameInput) return;
+            if (isAnon) {
+                nameInput.dataset.prev = nameInput.value;
+                nameInput.value = t("anonFriend");
+                nameInput.disabled = true;
+                nameInput.classList.add("bg-slate-100", "text-slate-500");
+            } else {
+                nameInput.value = nameInput.dataset.prev || "";
+                nameInput.disabled = false;
+                nameInput.classList.remove("bg-slate-100", "text-slate-500");
+            }
+        }
+
+        async function submitCashEntry(e) {
+            e.preventDefault();
+            const isBn = (state.language || "bn") === "bn";
+            const currency = document.getElementById("cash-currency").value || "BDT";
+            const amount = parseFloat(document.getElementById("cash-amount").value);
+            if (!amount || amount <= 0) {
+                showToast(isBn ? "অনুগ্রহ করে সঠিক নগদ জমার পরিমাণ লিখুন।" : "Please enter a valid cash amount.", "error");
+                return;
+            }
+
+            const btn = document.getElementById("cash-submit-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = isBn ? "সংরক্ষণ হচ্ছে..." : "Saving Cash Entry...";
+            }
+
+            const isAnon = document.getElementById("cash-anon-checkbox").checked;
+            const rawName = document.getElementById("cash-donor-name").value.trim();
+            const name = isAnon ? t("anonFriend") : (rawName || "Batch '95 Friend");
+            const receivedBy = document.getElementById("cash-received-by").value.trim();
+            const batchMeta = document.getElementById("cash-address").value.trim();
+            const message = document.getElementById("cash-message").value.trim();
+
+            const baseCurr = state.campaign.baseCurrency || "BDT";
+            const prevTotalBase = state.donations.reduce((s, d) => s + convertAmount(d.amount, d.currency || baseCurr, baseCurr), 0);
+            const goalBase = Number(state.campaign.goal);
+            const prevPct = (prevTotalBase / goalBase) * 100;
+
+            const receiptCode = `CASH-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+            const methodText = receivedBy
+                ? `Cash (${isBn ? "গ্রহণকারী:" : "Collected by:"} ${receivedBy} • ${receiptCode})`
+                : `Cash (${receiptCode})`;
+            const docId = "d_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
+
+            const newDonation = {
+                id: docId,
+                name,
+                batchMeta,
+                amount,
+                currency,
+                method: methodText,
+                message,
+                timestamp: Date.now(),
+                likes: 1,
+                likedBy: currentUser ? [currentUser.uid] : [],
+                isAnon
+            };
+
+            try {
+                if (backendMode === "sheets" && GOOGLE_SHEET_WEBAPP_URL) {
+                    state.donations.unshift(newDonation);
+                    localLikedIds.add(docId);
+                    renderAll();
+                    await postToGoogleSheets({
+                        action: "addDonation",
+                        donation: newDonation
+                    });
+                } else if (backendMode === "firebase" && db && currentUser) {
+                    const donationDocRef = doc(db, "artifacts", appId, "public", "data", "adarsha95_donations", docId);
+                    await setDoc(donationDocRef, newDonation);
+                } else {
+                    state.donations.unshift(newDonation);
+                    localLikedIds.add(docId);
+                    renderAll();
+                }
+
+                // Reset cash modal inputs
+                document.getElementById("cash-amount").value = "";
+                document.getElementById("cash-received-by").value = "";
+                document.getElementById("cash-address").value = "";
+                document.getElementById("cash-message").value = "";
+                if (!isAnon) {
+                    document.getElementById("cash-donor-name").value = "";
+                }
+
+                closeCashModal();
+
+                const addedBase = convertAmount(amount, currency, baseCurr);
+                const newPct = ((prevTotalBase + addedBase) / goalBase) * 100;
+                const crossedMilestone = [25, 50, 75, 100].find(m => prevPct < m && newPct >= m);
+                triggerCelebration(Boolean(crossedMilestone));
+
+                const formattedOrig = `${formatMoney(amount, currency)} ${currency}`;
+                showToast(
+                    isBn
+                        ? `💵 নগদ অনুদান (${formattedOrig}) সফলভাবে ডোনার ওয়ালে যোগ হয়েছে!`
+                        : `💵 Cash contribution (${formattedOrig}) logged to Donor Wall!`,
+                    "success"
+                );
+            } catch (err) {
+                console.error("Failed to save cash entry:", err);
+                showToast(isBn ? "সংরক্ষণ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।" : "Could not save entry. Please try again.", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = t("cashSaveBtn");
+                }
+            }
+        }
+
         function updateSyncStatus(mode) {
             backendMode = mode;
             const dot = document.getElementById("sync-status-dot");
@@ -989,16 +1357,16 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
 
             const isBn = (state.language || "bn") === "bn";
             if (mode === "sheets") {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                pill.className = "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-900/75 border border-emerald-500/40 text-[11px] font-bold text-emerald-200";
                 text.textContent = isBn ? "Google Sheet লাইভ সিঙ্ক" : "Google Sheet Live";
             } else if (mode === "firebase") {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                pill.className = "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-900/75 border border-emerald-500/40 text-[11px] font-bold text-emerald-200";
                 text.textContent = isBn ? "লাইভ ক্লাউড সিঙ্ক" : "Live Cloud Sync";
             } else if (mode === "offline") {
-                dot.className = "w-2 h-2 rounded-full bg-amber-500";
-                pill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-bold text-amber-700";
+                dot.className = "w-2 h-2 rounded-full bg-amber-400";
+                pill.className = "hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-bold text-amber-200";
                 text.textContent = isBn ? "লোকাল মোড" : "Local Session";
             } else {
                 dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
@@ -1007,16 +1375,14 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
         }
 
         // --- Google Sheets Backend Helpers ---
-        async function fetchFromGoogleSheets() {
+        async function fetchFromGoogleSheets(isInitial = false) {
             if (!GOOGLE_SHEET_WEBAPP_URL) return false;
             try {
                 const res = await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "GET" });
                 const data = await res.json();
                 if (data && data.status === "ok") {
                     if (Array.isArray(data.donations)) {
-                        state.donations = data.donations.filter(
-                            donation => !DEMO_DONATION_IDS.has(donation.id)
-                        );
+                        state.donations = data.donations;
                     }
                     if (data.rates) {
                         state.rates = { ...DEFAULT_RATES, ...data.rates };
@@ -1060,10 +1426,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
         async function initRealtimeBackend() {
             // 1. Prioritize Google Sheets Web App URL if configured (ideal for GitHub Pages)
             if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith("http")) {
-                const connected = await fetchFromGoogleSheets();
+                const connected = await fetchFromGoogleSheets(true);
                 if (connected) {
                     if (sheetsPollTimer) clearInterval(sheetsPollTimer);
-                    sheetsPollTimer = setInterval(() => fetchFromGoogleSheets(), 12000);
+                    sheetsPollTimer = setInterval(() => fetchFromGoogleSheets(false), 12000);
                     return;
                 }
             }
@@ -1134,9 +1500,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     snapshot.forEach((docSnap) => {
                         liveDonations.push({ id: docSnap.id, ...docSnap.data() });
                     });
-                    state.donations = liveDonations.filter(
-                        donation => !DEMO_DONATION_IDS.has(donation.id)
-                    );
+                    state.donations = liveDonations;
                     renderProgress();
                     renderDonorFeed();
                     updateSyncStatus("firebase");
@@ -1177,11 +1541,11 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             const enBtn = document.getElementById("lang-btn-en");
             if (bnBtn && enBtn) {
                 if (lang === "bn") {
-                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-2xs";
-                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900";
+                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow-2xs";
+                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-emerald-100 hover:text-white";
                 } else {
-                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-fb-blue text-white shadow-2xs";
-                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900";
+                    enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-400 text-slate-950 shadow-2xs";
+                    bnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-emerald-100 hover:text-white";
                 }
             }
 
@@ -1202,6 +1566,11 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 if (document.getElementById("anon-checkbox")?.checked) {
                     donorNameEl.value = t("anonFriend");
                 }
+            }
+
+            const cashNameEl = document.getElementById("cash-donor-name");
+            if (cashNameEl && document.getElementById("cash-anon-checkbox")?.checked) {
+                cashNameEl.value = t("anonFriend");
             }
 
             const batchMetaEl = document.getElementById("donor-batch-meta");
@@ -1285,15 +1654,21 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             const c = state.campaign;
             const useLocalizedDefault = !c.customEdited;
             document.getElementById("display-title").textContent = useLocalizedDefault ? t("defaultTitle") : c.title;
+            document.getElementById("display-group-name").textContent = useLocalizedDefault ? t("defaultGroupName") : c.groupName;
             document.getElementById("display-organizer").textContent = useLocalizedDefault ? t("defaultOrganizer") : c.organizer;
             document.getElementById("display-story").textContent = useLocalizedDefault ? t("defaultStory") : c.story;
             document.getElementById("display-days").textContent = toLocalizedDigits(c.daysRemaining);
             
             const coverImg = document.getElementById("display-cover");
-            if (c.coverUrl && coverImg.src !== c.coverUrl) {
-                coverImg.src = c.coverUrl;
+            const abstractSvg = document.getElementById("abstract-hero-svg");
+            if (c.coverUrl && c.coverUrl.trim() !== "") {
+                if (coverImg.src !== c.coverUrl) coverImg.src = c.coverUrl;
+                coverImg.classList.remove("hidden");
+                if (abstractSvg) abstractSvg.classList.add("hidden");
+            } else {
+                coverImg.classList.add("hidden");
+                if (abstractSvg) abstractSvg.classList.remove("hidden");
             }
-
         }
 
         // --- Render Progress & Milestones ---
@@ -2157,6 +2532,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         rates: fresh.rates,
                         campaign: fresh.campaign
                     });
+
+                    for (const seedDonor of fresh.donations) {
+                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
+                    }
                 } else {
                     state = fresh;
                     state.language = currentLang;
@@ -2360,6 +2739,11 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
 
         // Expose handlers globally for inline HTML event attributes
         Object.assign(window, {
+            scrollToDonate,
+            openCashModal,
+            closeCashModal,
+            toggleCashAnonymous,
+            submitCashEntry,
             setLanguage,
             setDisplayCurrency,
             openEditModal,
