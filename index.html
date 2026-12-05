@@ -116,7 +116,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden mb-6">
             <!-- Cover Image -->
             <div class="relative h-48 sm:h-64 md:h-72 w-full bg-slate-800 overflow-hidden">
-                <img id="display-cover" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80" 
+                <img id="display-cover" src="header.png"
                      onerror="this.src='https://placehold.co/1200x400/1877F2/FFFFFF?text=Community+Fundraiser'"
                      alt="Campaign Cover" class="w-full h-full object-cover opacity-90">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent"></div>
@@ -939,7 +939,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             { id: "Wise", label: "Wise", group: "ABROAD" }
         ];
 
-        // --- Default Seed Data for Adarsha School Narayanganj-95 ---
+        // --- Default Campaign Data for Adarsha School Narayanganj-95 ---
         const DEFAULT_DATA = {
             language: "bn",
             displayCurrency: "BDT",
@@ -952,7 +952,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 baseCurrency: "BDT",
                 goal: 1500000,
                 daysRemaining: 8,
-                coverUrl: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80",
+                coverUrl: "header.png",
                 story: I18N.bn.defaultStory,
                 handles: {
                     bKash: "Md Asaduzzaman: +8801817006797  |  Nabin Siddique: +8801712285115 (Ref: Shah Emran + Name)",
@@ -967,98 +967,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     Wise: "wise.com/pay/adarsha95bd (Direct USD/GBP/EUR/CAD/AUD to BDT)"
                 }
             },
-            donations: [
-                {
-                    id: "d1",
-                    nameEn: "Mahmudul Hasan & Friends",
-                    nameBn: "মাহমুদুল হাসান ও বন্ধুরা",
-                    batchMetaEn: "Chashara, Narayanganj",
-                    batchMetaBn: "চাষাঢ়া, নারায়ণগঞ্জ",
-                    amount: 100000,
-                    currency: "BDT",
-                    method: "Bank",
-                    messageEn: "Praying for our friend Md. Shah Emran's speedy recovery. May Almighty Allah grant him complete healing and return him to us healthy. Ameen.",
-                    messageBn: "বন্ধু মোঃ শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি। আল্লাহ যেন তাকে সম্পূর্ণ সুস্থ করে আমাদের মাঝে ফিরিয়ে দেন। আমিন।",
-                    timestamp: Date.now() - 1000 * 60 * 60 * 18,
-                    likes: 47,
-                    likedBy: []
-                },
-                {
-                    id: "d2",
-                    nameEn: "Tariqul Islam",
-                    nameBn: "তারিকুল ইসলাম",
-                    batchMetaEn: "Queens, New York, USA",
-                    batchMetaBn: "কুইন্স, নিউইয়র্ক, আমেরিকা",
-                    amount: 500,
-                    currency: "USD",
-                    method: "Zelle",
-                    messageEn: "Sent via Zelle from NYC for our friend Shah Emran. Praying for a successful treatment in China!",
-                    messageBn: "নিউইয়র্ক থেকে Zelle-এর মাধ্যমে বন্ধু শাহ্ এমরানের জন্য পাঠালাম। চায়নায় সফল চিকিৎসার জন্য দোয়া রইল!",
-                    timestamp: Date.now() - 1000 * 60 * 60 * 12,
-                    likes: 34,
-                    likedBy: []
-                },
-                {
-                    id: "d3",
-                    nameEn: "Nusrat Jahan Shumi",
-                    nameBn: "নুসরাত জাহান সুমি",
-                    batchMetaEn: "Dhanmondi, Dhaka",
-                    batchMetaBn: "ধানমন্ডি, ঢাকা",
-                    amount: 30000,
-                    currency: "BDT",
-                    method: "bKash",
-                    messageEn: "Time is very short—let's all stand beside Shah Emran from wherever we are. May Allah help him.",
-                    messageBn: "সময় খুব কম, সবাই যার যার অবস্থান থেকে শাহ্ এমরানের পাশে দাঁড়াই। আল্লাহ সহায় হোন।",
-                    timestamp: Date.now() - 1000 * 60 * 60 * 8,
-                    likes: 29,
-                    likedBy: []
-                },
-                {
-                    id: "d4",
-                    nameEn: "Kamrul Ahsan",
-                    nameBn: "কামরুল আহসান",
-                    batchMetaEn: "East London, UK",
-                    batchMetaBn: "পূর্ব লন্ডন, যুক্তরাজ্য",
-                    amount: 400,
-                    currency: "GBP",
-                    method: "Wise",
-                    messageEn: "Sent via Wise from London for Shah Emran's medical fund. Stay strong brother!",
-                    messageBn: "লন্ডন থেকে Wise-এর মাধ্যমে শাহ্ এমরানের চিকিৎসা তহবিলে পাঠালাম। সাহস রাখো বন্ধু!",
-                    timestamp: Date.now() - 1000 * 60 * 60 * 4,
-                    likes: 31,
-                    likedBy: []
-                },
-                {
-                    id: "d5",
-                    nameEn: "Farhana Yasmin",
-                    nameBn: "ফারহানা ইয়াসমিন",
-                    batchMetaEn: "Scarborough, Toronto, Canada",
-                    batchMetaBn: "স্কারবোরো, টরন্টো, কানাডা",
-                    amount: 350,
-                    currency: "CAD",
-                    method: "PayPal",
-                    messageEn: "Sent via PayPal from Toronto. Praying for Shah Emran's complete recovery 🤲",
-                    messageBn: "টরন্টো থেকে PayPal-এ পাঠালাম। শাহ্ এমরানের সম্পূর্ণ সুস্থতার জন্য দোয়া করছি 🤲",
-                    timestamp: Date.now() - 1000 * 60 * 75,
-                    likes: 22,
-                    likedBy: []
-                },
-                {
-                    id: "d6",
-                    nameEn: "Rezaul Karim",
-                    nameBn: "রেজাউল করিম",
-                    batchMetaEn: "Fatulla, Narayanganj",
-                    batchMetaBn: "ফতুল্লা, নারায়ণগঞ্জ",
-                    amount: 25000,
-                    currency: "BDT",
-                    method: "Nagad",
-                    messageEn: "A small contribution for our Fatulla friend Shah Emran's treatment. Other friends please come forward quickly.",
-                    messageBn: "ফতুল্লার বন্ধু শাহ্ এমরানের চিকিৎসার জন্য সামান্য প্রয়াস। বাকি বন্ধুরাও দ্রুত এগিয়ে আসুন।",
-                    timestamp: Date.now() - 1000 * 60 * 25,
-                    likes: 19,
-                    likedBy: []
-                }
-            ]
+            donations: []
         };
 
         // --- App State (In-Memory + Google Sheets / Firebase Sync) ---
@@ -1198,10 +1107,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         rates: state.rates,
                         campaign: state.campaign
                     }, { merge: true });
-
-                    for (const seedDonor of DEFAULT_DATA.donations) {
-                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
-                    }
                 }
 
                 onSnapshot(campaignDocRef, (snap) => {
@@ -2262,10 +2167,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         rates: fresh.rates,
                         campaign: fresh.campaign
                     });
-
-                    for (const seedDonor of fresh.donations) {
-                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
-                    }
                 } else {
                     state = fresh;
                     state.language = currentLang;
