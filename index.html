@@ -4,17 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adarsha School Narayanganj-95 | GroupFund</title>
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://eliaspathan.github.io/adarshaschholFundRise/">
-    <meta property="og:title" content="Adarsha School Narayanganj-95 | GroupFund">
-    <meta property="og:description" content="Support Shah Emran's cancer treatment with the Adarsha '95 batch.">
-    <meta property="og:image" content="https://eliaspathan.github.io/adarshaschholFundRise/headerfb.png">
-    <meta property="og:image:alt" content="Adarsha School Narayanganj Batch '95 fundraiser">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1081">
-    <meta property="og:image:height" content="266">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://eliaspathan.github.io/adarshaschholFundRise/headerfb.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali typography -->
@@ -167,10 +156,11 @@
                                 <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
                                 <span data-i18n="urgentAppealPill">জরুরি চিকিৎসা সহায়তা</span>
                             </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-100 border border-white/15">
+                            <a href="https://www.facebook.com/groups/adarsha95" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/15 transition">
                                 <span data-i18n="fbGroupLabel" class="text-emerald-300/80 font-normal">ফেসবুক গ্রুপ:</span>
-                                <span id="display-group-name" class="text-amber-300 font-bold">আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫</span>
-                            </span>
+                                <span id="display-group-name" class="text-amber-300 font-bold underline decoration-amber-300/50">আদর্শ স্কুল নারায়ণগঞ্জ-'৯৫</span>
+                                <span class="text-amber-200 text-[10px]">↗</span>
+                            </a>
                         </div>
 
                         <!-- Main Campaign Headline -->
@@ -219,12 +209,12 @@
                     </div>
                 </div>
 
-                <!-- Right 5 Cols: Minimalist Abstract Contribution Graphic -->
+                <!-- Right 5 Cols: Minimalist Abstract Donation Graphic -->
                 <div class="lg:col-span-5 relative min-h-[220px] sm:min-h-[260px] bg-[#FAF8F5] flex items-center justify-center overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-100">
                     <!-- Hidden img kept so Edit Campaign URL still works seamlessly if user ever pastes a custom photo URL -->
                     <img id="display-cover" src="" alt="Campaign Cover" class="hidden w-full h-full object-cover">
 
-                    <!-- Simple Minimalist Abstract Contribution Illustration (Emerald & Gold) -->
+                    <!-- Simple Minimalist Abstract Donation Illustration (Emerald & Gold) -->
                     <svg id="abstract-hero-svg" viewBox="0 0 600 440" class="w-full h-full max-h-[290px] p-4" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract Giving & Community Care Illustration">
                         <defs>
                             <linearGradient id="goldHand" x1="120" y1="80" x2="290" y2="195" gradientUnits="userSpaceOnUse">
@@ -317,7 +307,7 @@
                     <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100 text-center">
                         <div>
                             <p id="stat-donors" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
-                            <p data-i18n="statDonors" class="text-xs text-slate-500 font-medium">অবদানকারী বন্ধু</p>
+                            <p data-i18n="statDonors" class="text-xs text-slate-500 font-medium">অংশগ্রহণকারী বন্ধু</p>
                         </div>
                         <div class="border-x border-slate-100">
                             <p id="stat-avg" class="text-xl sm:text-2xl font-extrabold text-slate-900">৳0</p>
@@ -340,7 +330,7 @@
                 </div>
             </div>
 
-            <!-- Right Column: Multi-Currency Contribution & Payment Gateway Card (5 cols) -->
+            <!-- Right Column: Multi-Currency Donation & Payment Gateway Card (5 cols) -->
             <div id="donate-section" class="lg:col-span-5 lg:sticky lg:top-22 space-y-6">
                 <div id="donate-card" class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 transition-all duration-500">
                     <div class="flex items-center justify-between gap-2 mb-4">
@@ -415,7 +405,7 @@
                         </div>
                     </div>
 
-                    <!-- Step 3: Contributor Details Form -->
+                    <!-- Step 3: Donor Details Form -->
                     <form id="donation-form" onsubmit="handleDonationSubmit(event)" class="space-y-3">
                         <div>
                             <div class="flex items-center justify-between mb-1">
@@ -448,7 +438,7 @@
 
                     <p class="text-[11px] text-center text-slate-400 mt-3 flex items-center justify-center gap-1">
                         <span>🔒</span>
-                        <span data-i18n="sslFooter">২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর সবার অবদানকারী ওয়ালে স্বয়ংক্রিয়ভাবে যুক্ত হবে</span>
+                        <span data-i18n="sslFooter">২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর স্বয়ংক্রিয়ভাবে সবার কন্ট্রিবিউটর ওয়ালে যুক্ত হবে</span>
                     </p>
                 </div>
             </div>
@@ -458,7 +448,7 @@
         <section class="mt-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div class="flex items-center gap-2">
-                    <h2 data-i18n="donorWallTitle" class="text-lg sm:text-xl font-bold text-slate-900">কন্ট্রিবিউটর ওয়াল (এখানে আপনার অনুদানটি লগ করুন)</h2>
+                    <h2 data-i18n="donorWallTitle" class="text-lg sm:text-xl font-bold text-slate-900">গ্রুপ কন্ট্রিবিউটর ওয়াল (লাইভ অংশগ্রহণকারী তালিকা)</h2>
                     <span id="donor-count-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-fb-light text-fb-blue">0</span>
                 </div>
                 
@@ -481,7 +471,7 @@
                 </div>
             </div>
 
-            <!-- Contributor List -->
+            <!-- Donor List -->
             <div id="donor-feed" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <!-- Dynamically rendered -->
             </div>
@@ -567,7 +557,7 @@
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label data-i18n="cashDonorLabel" class="block text-xs font-bold text-slate-700">অবদানকারীর নাম *</label>
+                        <label data-i18n="cashDonorLabel" class="block text-xs font-bold text-slate-700">অবদানকারী বন্ধুর নাম *</label>
                         <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                             <input type="checkbox" id="cash-anon-checkbox" onchange="toggleCashAnonymous(this.checked)" class="rounded text-emerald-600 focus:ring-emerald-600">
                             <span data-i18n="postAnon">নাম গোপন রাখুন</span>
@@ -755,24 +745,35 @@
 
             <div class="p-6 space-y-4">
                 <p data-i18n="shareModalDesc" class="text-xs text-slate-600">
-                    নিচের পোস্টটি কপি করে গ্রুপে শেয়ার করুন, অথবা পেজের লিংক শেয়ার করুন।
+                    লাইভ তহবিলের হিসাব ও সাম্প্রতিক অবদানকারী বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি <strong id="share-group-label" class="text-slate-900">ফেসবুক গ্রুপে</strong> পেস্ট করুন!
                 </p>
 
                 <div>
                     <label data-i18n="generatedPostLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">তৈরিকৃত ফেসবুক পোস্ট</label>
-                    <textarea id="fb-post-preview" rows="9" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-normal leading-relaxed focus:outline-none"></textarea>
+                    <textarea id="fb-post-preview" rows="7" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-normal leading-relaxed focus:outline-none"></textarea>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                <!-- Live Rendered Header Image Preview for Facebook Post -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label data-i18n="fbImagePreviewLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500">FB পোস্টের হেডার ছবি (প্রিভিউ)</label>
+                        <button type="button" onclick="downloadFbHeaderImage()" class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                            <span>⬇️</span>
+                            <span data-i18n="downloadFbImgBtn">হেডার ছবি ডাউনলোড করুন</span>
+                        </button>
+                    </div>
+                    <div class="rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-slate-900">
+                        <img id="fb-share-header-img" alt="Facebook Share Header Preview" class="w-full h-auto block">
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
                     <button onclick="copyFacebookPost()" class="flex-1 py-3 px-4 rounded-xl bg-fb-blue hover:bg-fb-dark text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                         <span data-i18n="copyPostBtn">FB পোস্ট কপি করুন</span>
                     </button>
-                    <button onclick="sharePageOnFacebook()" data-i18n="sharePageBtn" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-                        পেজটি শেয়ার করুন
-                    </button>
-                    <a href="https://www.facebook.com/groups/adarsha95" target="_blank" rel="noopener noreferrer" data-i18n="openGroupBtn" class="py-3 px-4 rounded-xl border border-fb-blue text-fb-blue hover:bg-fb-light font-bold text-sm text-center transition">
-                        ফেসবুক গ্রুপ খুলুন
+                    <a href="https://www.facebook.com/groups/adarsha95" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#E7F3FF] hover:bg-blue-100 text-fb-blue font-bold text-sm flex items-center justify-center gap-1.5 transition">
+                        <span data-i18n="openFbGroupBtn">↗ FB গ্রুপ খুলুন</span>
                     </a>
                     <button onclick="closeShareModal()" data-i18n="doneBtn" class="py-3 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
                         সম্পন্ন
@@ -830,17 +831,18 @@
   - নবীন সিদ্দিকী: +8801712285115
 • প্রবাসী বন্ধুদের জন্য (আমেরিকা, যুক্তরাজ্য, কানাডা, ইউরোপ, অস্ট্রেলিয়া, মধ্যপ্রাচ্য):
   - Zelle: me.elias.pathan@gmail.com  |  +19173925738 (দীন ইসলাম শাহীন)
-  - PayPal: me.elias.pathan@gmail.com`,
+  - PayPal: me.elias.pathan@gmail.com
+  - অথবা Venmo / Wise-এর মাধ্যমে পাঠান—প্রবাসীদের সকল অর্থ সরাসরি শাহ্ এমরানের চিকিৎসার জন্য বাংলাদেশে পাঠানো হবে। অনুগ্রহ করে রেফারেন্সে "Shah Emran + আপনার নাম" লিখুন এবং এখানে আপনার অবদানটি লগ করুন। 🤲💚`,
                 viewIn: "মুদ্রা:",
                 cashEntryBtn: "নগদ এন্ট্রি",
                 cashEntryShort: "নগদ",
                 cashPillBtn: "নগদ জমা লগ করুন",
                 addCashWallBtn: "+ নগদ অবদান যোগ করুন",
                 cashModalTitle: "নগদ (Cash) অবদান এন্ট্রি",
-                cashModalSub: "সরাসরি নগদ অবদানকারী বন্ধুর তথ্য লগ করুন",
+                cashModalSub: "সরাসরি হাতে নগদ অর্থ প্রদানকারী বন্ধুর তথ্য লগ করুন",
                 cashCurrLabel: "মুদ্রা",
                 cashAmtLabel: "নগদ জমার পরিমাণ *",
-                cashDonorLabel: "অবদানকারীর নাম *",
+                cashDonorLabel: "অবদানকারী বন্ধুর নাম *",
                 cashReceiverLabel: "নগদ গ্রহণকারীর নাম (যার হাতে জমা দেওয়া হয়েছে)",
                 cashSaveBtn: "💵 নগদ অবদান সংরক্ষণ করুন",
                 editCampaign: "ক্যাম্পেইন এডিট",
@@ -858,7 +860,7 @@
                 ms50: "৫০% অর্ধেক",
                 ms75: "৭৫% অগ্রগতি",
                 ms100: "১০০% লক্ষ্য 🎉",
-                statDonors: "গ্রুপের অবদানকারী",
+                statDonors: "অংশগ্রহণকারী বন্ধু",
                 statAvg: "গড় অবদান",
                 statLive: "লাইভ সিঙ্ক",
                 statMultiCurr: "সকল ডিভাইসে একসাথে",
@@ -884,11 +886,11 @@
                 batchMetaPlaceholder: "যেমন: ফতুল্লা, নারায়ণগঞ্জ / নিউইয়র্ক",
                 messageLabel: "শাহ্ এমরানের জন্য দোয়া বা বার্তা (ঐচ্ছিক)",
                 messagePlaceholder: "বন্ধু শাহ্ এমরানের দ্রুত সুস্থতা কামনা করছি...",
-                sslFooter: "২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর সবার অবদানকারী ওয়ালে স্বয়ংক্রিয়ভাবে যুক্ত হবে",
-                donorWallTitle: "কন্ট্রিবিউটর ওয়াল (এখানে আপনার অনুদানটি লগ করুন)",
+                sslFooter: "২৫৬-বিট নিরাপদ চেকআউট • পেমেন্টের পর স্বয়ংক্রিয়ভাবে সবার কন্ট্রিবিউটর ওয়ালে যুক্ত হবে",
+                donorWallTitle: "গ্রুপ কন্ট্রিবিউটর ওয়াল (লাইভ অংশগ্রহণকারী তালিকা)",
                 sortRecent: "সর্বশেষ অবদান",
                 sortTop: "সর্বোচ্চ অবদান",
-                emptyDonors: "গ্রুপের প্রথম অবদানকারী হিসেবে এগিয়ে আসুন!",
+                emptyDonors: "গ্রুপের প্রথম অংশগ্রহণকারী হিসেবে এগিয়ে আসুন!",
                 topSupporter: "⭐ শীর্ষ অবদানকারী",
                 cheered: "দোয়া জানানো হয়েছে",
                 cheer: "দোয়া / শুভেচ্ছা",
@@ -897,11 +899,12 @@
                 gwPayable: "প্রদেয় পরিমাণ",
                 gwRecipient: "প্রাপক",
                 shareModalTitle: "ফেসবুক গ্রুপে আপডেট শেয়ার করুন",
-                shareModalDesc: "নিচের পোস্টটি কপি করে গ্রুপে শেয়ার করুন, অথবা পেজের লিংক শেয়ার করুন।",
+                shareModalDesc: "লাইভ তহবিলের হিসাব ও সাম্প্রতিক অবদানকারী বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি ফেসবুক গ্রুপে পেস্ট করুন!",
                 generatedPostLabel: "তৈরিকৃত ফেসবুক পোস্ট",
+                fbImagePreviewLabel: "FB পোস্টের হেডার ছবি (প্রিভিউ)",
+                downloadFbImgBtn: "হেডার ছবি ডাউনলোড করুন",
                 copyPostBtn: "FB পোস্ট কপি করুন",
-                sharePageBtn: "পেজটি শেয়ার করুন",
-                openGroupBtn: "ফেসবুক গ্রুপ খুলুন",
+                openFbGroupBtn: "↗ FB গ্রুপ খুলুন",
                 doneBtn: "সম্পন্ন",
                 justNow: "এইমাত্র",
                 mAgo: "মিনিট আগে",
@@ -1004,7 +1007,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 cashModalSub: "Record an in-person cash contribution to the Contributor Wall & Google Sheet",
                 cashCurrLabel: "Currency",
                 cashAmtLabel: "Cash Amount *",
-                cashDonorLabel: "Contributor's Name *",
+                cashDonorLabel: "Contributor Friend's Name *",
                 cashReceiverLabel: "Collected By (Coordinator who received cash)",
                 cashSaveBtn: "💵 Save Cash Entry",
                 editCampaign: "Edit Campaign",
@@ -1029,7 +1032,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 aboutTitle: "About This Group Fundraiser",
                 supportTitle: "Support This Cause",
                 bdAbroadShort: "BD & Abroad Accepted",
-                step1Label: "1. Currency & Amount",
+                step1Label: "1. Currency & Contribution Amount",
                 bdtGlobal: "BDT & Global Currencies",
                 customPlaceholder: "Enter custom amount",
                 bdtDepositLabel: "BDT Deposit Amount:",
@@ -1053,7 +1056,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 sortRecent: "Most Recent",
                 sortTop: "Top Contributions",
                 emptyDonors: "Be the first in the group to contribute!",
-                topSupporter: "⭐ Top Supporter",
+                topSupporter: "⭐ Top Contributor",
                 cheered: "Cheered",
                 cheer: "Cheer",
                 viaWord: "via",
@@ -1061,11 +1064,12 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 gwPayable: "Payable Amount",
                 gwRecipient: "Recipient",
                 shareModalTitle: "Share Update to Facebook Group",
-                shareModalDesc: "Copy the generated post to share in the group, or share the page link.",
+                shareModalDesc: "Copy this ready-to-post status update featuring live campaign stats and recent group contributor shoutouts, then paste it directly into your Facebook Group!",
                 generatedPostLabel: "Generated Facebook Post",
+                fbImagePreviewLabel: "FB Post Header Image (Preview)",
+                downloadFbImgBtn: "Download Header Image",
                 copyPostBtn: "Copy Post for FB",
-                sharePageBtn: "Share This Page",
-                openGroupBtn: "Open Facebook Group",
+                openFbGroupBtn: "↗ Open FB Group",
                 doneBtn: "Done",
                 justNow: "Just now",
                 mAgo: "m ago",
@@ -1353,7 +1357,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 const formattedOrig = `${formatMoney(amount, currency)} ${currency}`;
                 showToast(
                     isBn
-                        ? `💵 নগদ অবদান (${formattedOrig}) সফলভাবে অবদানকারী ওয়ালে যোগ হয়েছে!`
+                        ? `💵 নগদ অবদান (${formattedOrig}) সফলভাবে কন্ট্রিবিউটর ওয়ালে যোগ হয়েছে!`
                         : `💵 Cash contribution (${formattedOrig}) logged to Contributor Wall!`,
                     "success"
                 );
@@ -1525,7 +1529,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     renderDonorFeed();
                     updateSyncStatus("firebase");
                 }, (err) => {
-                    console.error("Contributions sync error:", err);
+                    console.error("Donations sync error:", err);
                     updateSyncStatus("offline");
                 });
             } catch (err) {
@@ -1571,11 +1575,22 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
 
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const key = el.getAttribute("data-i18n");
+                if (key === "shareModalDesc") return;
                 const val = t(key);
                 if (typeof val === "string") {
                     el.textContent = val;
                 }
             });
+
+            const shareDescEl = document.querySelector('[data-i18n="shareModalDesc"]');
+            if (shareDescEl) {
+                const groupNameText = escapeHtml(!state.campaign.customEdited ? t("defaultGroupName") : state.campaign.groupName);
+                if (lang === "bn") {
+                    shareDescEl.innerHTML = `লাইভ তহবিলের হিসাব ও সাম্প্রতিক অবদানকারী বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি <strong id="share-group-label" class="text-slate-900">${groupNameText}</strong>-এ পেস্ট করুন!`;
+                } else {
+                    shareDescEl.innerHTML = `Copy this ready-to-post status update featuring live campaign stats and recent group contributor shoutouts, then paste it directly into <strong id="share-group-label" class="text-slate-900">${groupNameText}</strong>!`;
+                }
+            }
 
             const customAmtEl = document.getElementById("custom-amount");
             if (customAmtEl) customAmtEl.placeholder = t("customPlaceholder");
@@ -1739,7 +1754,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             });
         }
 
-        // --- Multi-Currency Contribution Box ---
+        // --- Multi-Currency Donation Box ---
         function selectDonationCurrency(currCode) {
             if (!CURRENCIES[currCode]) return;
             selectedDonationCurrency = currCode;
@@ -1929,7 +1944,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
 
             const payBtnFns = t("payBtn") || {};
             const labelFn = payBtnFns[selectedMethod];
-            const text = labelFn ? labelFn(formattedAmt) : `❤️ Contribute ${formattedAmt}`;
+            const isBn = (state.language || "bn") === "bn";
+            const text = labelFn
+                ? labelFn(formattedAmt)
+                : (isBn ? `❤️ অবদান রাখুন (${formattedAmt})` : `❤️ Contribute ${formattedAmt}`);
             const bg = bgMap[selectedMethod] || "from-emerald-600 to-teal-600";
 
             btn.className = `w-full py-3.5 px-5 rounded-xl bg-gradient-to-r ${bg} hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transform active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer`;
@@ -2071,7 +2089,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 header.className = "px-6 py-4 flex items-center justify-between text-white bg-[#003087]";
                 badge.textContent = "PP";
                 title.textContent = isBn ? "PayPal এক্সপ্রেস চেকআউট" : "PayPal Express Checkout";
-                subtitle.textContent = isBn ? "প্রবাসী অবদানকারীদের জন্য আন্তর্জাতিক গেটওয়ে" : "International Contributor Gateway • Zero-Fee Friends & Family";
+                subtitle.textContent = isBn ? "প্রবাসী অংশগ্রহণকারীদের জন্য আন্তর্জাতিক গেটওয়ে" : "International Contributor Gateway • Zero-Fee Friends & Family";
                 recipShort.textContent = "me.elias.pathan@gmail.com";
 
                 const inUSD = convertAmount(payload.amount, payload.currency, "USD").toFixed(2);
@@ -2134,7 +2152,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         <div class="flex gap-2.5 pt-1">
                             <button type="button" onclick="closeGatewayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">${isBn ? "বাতিল" : "Cancel"}</button>
                             <button type="submit" id="gw-confirm-btn" class="flex-2 py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
-                                ${isBn ? "নিশ্চিত করুন ও অবদানকারী ওয়ালে যুক্ত করুন" : "Confirm & Post to Contributor Wall"}
+                                ${isBn ? "নিশ্চিত করুন ও কন্ট্রিবিউটর ওয়ালে যুক্ত করুন" : "Confirm & Post to Contributor Wall"}
                             </button>
                         </div>
                     </form>
@@ -2235,7 +2253,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     document.getElementById("donor-name").value = "";
                 }
             } catch (err) {
-                console.error("Failed to save contribution:", err);
+                console.error("Failed to save donation:", err);
                 showToast((state.language || "bn") === "bn" ? "ডাটাবেসে সংরক্ষণ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।" : "Failed to sync contribution. Please try again.", "error");
                 if (btn) btn.disabled = false;
             }
@@ -2265,7 +2283,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             }
         }
 
-        // --- Contributor Feed & Reactions ---
+        // --- Donor Feed & Reactions ---
         function setSort(sortType) {
             currentSort = sortType;
             const recentBtn = document.getElementById("sort-recent");
@@ -2552,6 +2570,10 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         rates: fresh.rates,
                         campaign: fresh.campaign
                     });
+
+                    for (const seedDonor of fresh.donations) {
+                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
+                    }
                 } else {
                     state = fresh;
                     state.language = currentLang;
@@ -2601,11 +2623,12 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             const pageUrl = window.location.href.startsWith("http")
                 ? window.location.href
                 : "https://eliaspathan.github.io/adarshaschholFundRise/";
+            const fbGroupUrl = "https://www.facebook.com/groups/adarsha95";
 
             let postText = "";
             if (isBn) {
                 const shoutoutLine = recentNames.length > 0
-                    ? `🙌 সাম্প্রতিক অবদানকারী বন্ধুদের প্রতি বিশেষ ধন্যবাদ ও কৃতজ্ঞতা: ${recentNames.join(", ")}!`
+                    ? `🙌 বিশেষ ধন্যবাদ ও কৃতজ্ঞতা সাম্প্রতিক অবদানকারী বন্ধুদের: ${recentNames.join(", ")}!`
                     : `🙌 আমাদের প্রতিটি বন্ধুর অংশগ্রহণই আমাদের শক্তি!`;
 
                 postText = `🚨 জরুরি চিকিৎসা তহবিল: বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসা সহায়তা 🚨\n` +
@@ -2615,7 +2638,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     `📊 লাইভ তহবিল আপডেট (${toLocalizedDigits(pct)}% সংগৃহীত!):\n` +
                     `• 🇧🇩 বাংলাদেশি টাকা: লক্ষ্যমাত্রা ${goalBDT}-এর মধ্যে ${totalBDT} সংগৃহীত হয়েছে\n` +
                     `• 🇺🇸 ডলার সমমূল্য: লক্ষ্যমাত্রা ${goalUSD}-এর মধ্যে ${totalUSD} সংগৃহীত (সকল মুদ্রা গ্রহণযোগ্য!)\n` +
-                    `• 👥 ব্যাচ '৯৫-এর ${toLocalizedDigits(donorCount)} জন অবদানকারী | ⏳ মাত্র ${toLocalizedDigits(c.daysRemaining)} দিন বাকি!\n\n` +
+                    `• 👥 ব্যাচ '৯৫-এর ${toLocalizedDigits(donorCount)} জন অংশগ্রহণকারী বন্ধু | ⏳ মাত্র ${toLocalizedDigits(c.daysRemaining)} দিন বাকি!\n\n` +
                     `${shoutoutLine}\n\n` +
                     `🇧🇩 বাংলাদেশে পাঠানোর মাধ্যম (বিকাশ / রকেট / নগদ / উপায়):\n` +
                     `• মোঃ আসাদুজ্জামান: +8801817006797\n` +
@@ -2627,7 +2650,8 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     `• Venmo (আমেরিকা): ${c.handles.Venmo}\n` +
                     `• Wise (মাল্টি-কারেন্সি): ${c.handles.Wise}\n\n` +
                     `⚠️ অনুগ্রহ করে রেফারেন্স/নোট-এ "Shah Emran + আপনার নাম" উল্লেখ করবেন।\n\n` +
-                    `👇 লাইভ অবদানকারী ওয়াল দেখতে ও আপনার অবদান লগ করতে ভিজিট করুন:\n${pageUrl}\n\n` +
+                    `👇 লাইভ কন্ট্রিবিউটর ওয়াল দেখতে ও আপনার সহযোগিতা লগ করতে ভিজিট করুন:\n${pageUrl}\n` +
+                    `👥 আমাদের অফিশিয়াল ফেসবুক গ্রুপ: ${fbGroupUrl}\n\n` +
                     `#আদর্শ_স্কুল_নারায়ণগঞ্জ_৯৫ #ব্যাচ৯৫ #শাহ্_এমরানের_পাশে_আদর্শ৯৫ #নারায়ণগঞ্জ #ফতুল্লা`;
             } else {
                 const shoutoutLine = recentNames.length > 0
@@ -2653,15 +2677,268 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     `• Venmo (USA): ${c.handles.Venmo}\n` +
                     `• Wise (Multi-Currency to BDT): ${c.handles.Wise}\n\n` +
                     `⚠️ Please include "Shah Emran + Full Name" in your payment reference/note.\n\n` +
-                    `👇 View the live Contributor Wall & log your contribution here:\n${pageUrl}\n\n` +
+                    `👇 View the live contributor wall & log your contribution here:\n${pageUrl}\n` +
+                    `👥 Official Facebook Group: ${fbGroupUrl}\n\n` +
                     `#AdarshaSchoolNarayanganj95 #Batch95 #SaveShahEmran #Narayanganj #Fatulla`;
             }
 
-            document.getElementById("fb-post-preview").value = postText;
+            const shareGroupLabel = document.getElementById("share-group-label");
+            if (shareGroupLabel) {
+                shareGroupLabel.textContent = groupDisplayName;
+            }
+            const fbPostPreview = document.getElementById("fb-post-preview");
+            if (fbPostPreview) {
+                fbPostPreview.value = postText;
+            }
+
+            renderFbShareHeaderImage({
+                isBn,
+                groupDisplayName,
+                title: useLocalizedDefault ? t("defaultTitle") : c.title,
+                organizer: useLocalizedDefault ? t("defaultOrganizer") : c.organizer,
+                totalBDT,
+                goalBDT,
+                totalUSD,
+                pct,
+                donorCount,
+                daysRemaining: c.daysRemaining
+            });
 
             const modal = document.getElementById("share-modal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth, maxLines = 3) {
+            const words = String(text || "").split(/\s+/);
+            const lines = [];
+            let current = "";
+            for (const word of words) {
+                const test = current ? `${current} ${word}` : word;
+                if (ctx.measureText(test).width <= maxWidth) {
+                    current = test;
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                    if (lines.length === maxLines) break;
+                }
+            }
+            if (current && lines.length < maxLines) {
+                lines.push(current);
+            }
+            return lines;
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function renderFbShareHeaderImage(info) {
+            const previewImg = document.getElementById("fb-share-header-img");
+            if (!previewImg) return;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 1200;
+            canvas.height = 630;
+            const ctx = canvas.getContext("2d");
+
+            // Deep Emerald & Slate Gradient Background matching Hero Header
+            const bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
+            bgGrad.addColorStop(0, "#022C22");
+            bgGrad.addColorStop(0.55, "#064E3B");
+            bgGrad.addColorStop(1, "#0F172A");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1200, 630);
+
+            // Top Gold & Emerald Accent Bar
+            const topGrad = ctx.createLinearGradient(0, 0, 1200, 0);
+            topGrad.addColorStop(0, "#FBBF24");
+            topGrad.addColorStop(0.5, "#34D399");
+            topGrad.addColorStop(1, "#5EEAD4");
+            ctx.fillStyle = topGrad;
+            ctx.fillRect(0, 0, 1200, 12);
+
+            // Subtle Decorative Glow Circles
+            ctx.fillStyle = "rgba(251, 191, 36, 0.08)";
+            ctx.beginPath();
+            ctx.arc(1060, 120, 220, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
+            ctx.beginPath();
+            ctx.arc(160, 560, 240, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Left School Crest Card
+            drawRoundedRect(ctx, 56, 52, 86, 96, 16);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#FBBF24";
+            ctx.stroke();
+
+            ctx.fillStyle = "#8C141A";
+            ctx.fillRect(62, 58, 74, 16);
+            ctx.fillStyle = "#286D67";
+            ctx.fillRect(64, 86, 70, 24);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 11px 'Hind Siliguri', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("আদর্শ স্কুল", 99, 102);
+            ctx.fillStyle = "#8C141A";
+            ctx.font = "bold 11px 'Hind Siliguri', sans-serif";
+            ctx.fillText("নারায়ণগঞ্জ", 99, 126);
+
+            // '95 Gold Corner Pill on Crest
+            drawRoundedRect(ctx, 114, 130, 32, 20, 6);
+            ctx.fillStyle = "#FBBF24";
+            ctx.fill();
+            ctx.fillStyle = "#020617";
+            ctx.font = "800 12px Inter, sans-serif";
+            ctx.fillText("'95", 130, 144);
+
+            // Brand Header Text
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#FDE68A";
+            ctx.font = "800 26px 'Hind Siliguri', Inter, sans-serif";
+            ctx.fillText(
+                info.isBn ? "আদর্শ স্কুল নারায়ণগঞ্জ - ব্যাচ '৯৫" : "Adarsha School Narayanganj - Batch '95",
+                162,
+                88
+            );
+
+            // Urgent Medical Pill
+            drawRoundedRect(ctx, 162, 104, 240, 34, 17);
+            ctx.fillStyle = "rgba(244, 63, 94, 0.25)";
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(251, 113, 133, 0.6)";
+            ctx.stroke();
+            ctx.fillStyle = "#FECDD3";
+            ctx.font = "700 16px 'Hind Siliguri', Inter, sans-serif";
+            ctx.fillText(
+                info.isBn ? "● জরুরি চিকিৎসা সহায়তা" : "● Urgent Medical Appeal",
+                180,
+                126
+            );
+
+            // Main Campaign Headline
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "800 38px 'Hind Siliguri', Inter, sans-serif";
+            const headlineLines = wrapCanvasLines(ctx, info.title, 760, 3);
+            headlineLines.forEach((line, i) => {
+                ctx.fillText(line, 56, 215 + i * 50);
+            });
+
+            // Right Side Minimalist Abstract Heart Emblem
+            ctx.save();
+            ctx.translate(985, 250);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.07)";
+            ctx.beginPath();
+            ctx.arc(0, 0, 115, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Heart Shape
+            ctx.fillStyle = "#F59E0B";
+            ctx.beginPath();
+            ctx.moveTo(0, 34);
+            ctx.bezierCurveTo(-48, 0, -48, -42, 0, -18);
+            ctx.bezierCurveTo(48, -42, 48, 0, 0, 34);
+            ctx.fill();
+
+            ctx.fillStyle = "#FDE68A";
+            ctx.font = "700 15px 'Hind Siliguri', Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(info.isBn ? "১০০% স্বচ্ছ তহবিল" : "100% Transparent", 0, 68);
+            ctx.restore();
+
+            // Bottom Live Progress Card Strip
+            drawRoundedRect(ctx, 56, 395, 1088, 175, 24);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.10)";
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+            ctx.stroke();
+
+            // Raised & Goal Text
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#34D399";
+            ctx.font = "800 36px 'Hind Siliguri', Inter, sans-serif";
+            const raisedLabel = info.isBn
+                ? `${info.totalBDT} সংগৃহীত`
+                : `${info.totalBDT} Raised`;
+            ctx.fillText(raisedLabel, 88, 452);
+
+            ctx.fillStyle = "#CBD5E1";
+            ctx.font = "600 20px 'Hind Siliguri', Inter, sans-serif";
+            const goalSubLabel = info.isBn
+                ? `লক্ষ্যমাত্রা: ${info.goalBDT} (≈ ${info.totalUSD} USD) • ${toLocalizedDigits(info.donorCount)} জন বন্ধু`
+                : `Goal: ${info.goalBDT} (≈ ${info.totalUSD} USD) • ${info.donorCount} Contributors`;
+            ctx.fillText(goalSubLabel, 88, 486);
+
+            // Percentage Badge on Right
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#FBBF24";
+            ctx.font = "800 38px 'Hind Siliguri', Inter, sans-serif";
+            ctx.fillText(`${toLocalizedDigits(info.pct)}%`, 1112, 455);
+
+            // Progress Bar Track & Fill
+            drawRoundedRect(ctx, 88, 506, 1024, 18, 9);
+            ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+            ctx.fill();
+
+            const fillWidth = Math.max(24, Math.min(1024, (1024 * Math.min(100, info.pct)) / 100));
+            drawRoundedRect(ctx, 88, 506, fillWidth, 18, 9);
+            const barGrad = ctx.createLinearGradient(88, 0, 1112, 0);
+            barGrad.addColorStop(0, "#10B981");
+            barGrad.addColorStop(1, "#FBBF24");
+            ctx.fillStyle = barGrad;
+            ctx.fill();
+
+            // Footer Metadata Line
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#A7F3D0";
+            ctx.font = "600 17px 'Hind Siliguri', Inter, sans-serif";
+            ctx.fillText(
+                `${info.isBn ? "সংগ্রাহক:" : "Collector:"} ${info.organizer}   •   ⏳ ${toLocalizedDigits(info.daysRemaining)} ${info.isBn ? "দিন বাকি" : "days left"}`,
+                88,
+                552
+            );
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#FDE68A";
+            ctx.font = "700 17px Inter, sans-serif";
+            ctx.fillText("facebook.com/groups/adarsha95", 1112, 552);
+
+            previewImg.src = canvas.toDataURL("image/png");
+        }
+
+        function downloadFbHeaderImage() {
+            const previewImg = document.getElementById("fb-share-header-img");
+            if (!previewImg || !previewImg.src) return;
+            const link = document.createElement("a");
+            link.href = previewImg.src;
+            link.download = "adarsha-95-fundraiser-header.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            const isBn = (state.language || "bn") === "bn";
+            showToast(
+                isBn
+                    ? "হেডার ছবি ডাউনলোড হয়েছে! এখন ফেসবুক গ্রুপ পোস্টে সংযুক্ত করুন।"
+                    : "Header image downloaded! Attach it to your Facebook Group post.",
+                "success"
+            );
         }
 
         function closeShareModal() {
@@ -2677,14 +2954,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 text,
                 isBn ? "ফেসবুক গ্রুপ পোস্ট কপি করা হয়েছে! এখন পেস্ট করুন।" : "Facebook Group post copied! Ready to paste."
             );
-        }
-
-        function sharePageOnFacebook() {
-            const pageUrl = window.location.href.startsWith("http")
-                ? window.location.href
-                : "https://eliaspathan.github.io/adarshaschholFundRise/";
-            const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
-            window.open(shareUrl, "_blank", "noopener,noreferrer");
         }
 
         // --- Utilities ---
@@ -2776,7 +3045,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             openShareModal,
             closeShareModal,
             copyFacebookPost,
-            sharePageOnFacebook,
+            downloadFbHeaderImage,
             selectDonationCurrency,
             selectAmount,
             handleCustomAmount,
