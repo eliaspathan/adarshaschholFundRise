@@ -143,13 +143,10 @@
 
             <!-- Organizer & Quick Meta Bar -->
             <div class="px-4 sm:px-6 py-4 bg-white flex flex-wrap items-center justify-between gap-4 border-b border-slate-100">
-                <div class="flex items-center gap-3">
-                    <div id="organizer-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-600 to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
-                        A95
-                    </div>
+                <div class="flex items-center">
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span data-i18n="organizedBy" class="text-xs text-slate-500">আয়োজনে:</span>
+                            <span data-i18n="organizedBy" class="text-xs text-slate-500">সংগ্রাহক:</span>
                             <span id="display-organizer" class="text-sm font-bold text-slate-900">আদর্শ '৯৫ ব্যাচ কমিটি</span>
                             <svg class="w-4 h-4 text-fb-blue" fill="currentColor" viewBox="0 0 20 20" title="Verified Batch Admin">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
@@ -636,7 +633,7 @@
                 editShort: "এডিট",
                 shareFb: "FB গ্রুপে শেয়ার",
                 shareShort: "শেয়ার",
-                organizedBy: "আয়োজনে:",
+                organizedBy: "সংগ্রাহক:",
                 organizerSub: "সংগৃহীত অর্থের ১০০% সরাসরি বন্ধু মোঃ শাহ্ এমরানের ক্যানসার চিকিৎসায় ব্যয় হবে",
                 daysLeft: "দিন বাকি",
                 bdAbroadBadge: "দেশ ও বিদেশ থেকে সংগ্রহ",
@@ -1303,13 +1300,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 coverImg.src = c.coverUrl;
             }
 
-            const initials = (c.organizer || "A95")
-                .split(" ")
-                .map(n => n[0])
-                .join("")
-                .toUpperCase()
-                .slice(0, 3) || "A95";
-            document.getElementById("organizer-avatar").textContent = initials;
         }
 
         // --- Render Progress & Milestones ---
