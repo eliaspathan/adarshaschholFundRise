@@ -2532,10 +2532,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                         rates: fresh.rates,
                         campaign: fresh.campaign
                     });
-
-                    for (const seedDonor of fresh.donations) {
-                        await setDoc(doc(donationsColRef, seedDonor.id), seedDonor);
-                    }
                 } else {
                     state = fresh;
                     state.language = currentLang;
