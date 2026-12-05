@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adarsha School Narayanganj-95 | GroupFund</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Adarsha School Narayanganj-95 | GroupFund">
+    <meta property="og:description" content="Support Shah Emran's cancer treatment with the Adarsha '95 batch.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/eliaspathan/adarshaschholFundRise/main/header1.png">
+    <meta property="og:image:alt" content="Adarsha School Narayanganj Batch '95 fundraiser">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/eliaspathan/adarshaschholFundRise/main/header1.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali typography -->
@@ -744,7 +751,7 @@
 
             <div class="p-6 space-y-4">
                 <p data-i18n="shareModalDesc" class="text-xs text-slate-600">
-                    লাইভ তহবিলের হিসাব ও সাম্প্রতিক অবদানকারী বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি <strong id="share-group-label" class="text-slate-900">ফেসবুক গ্রুপে</strong> পেস্ট করুন!
+                    নিচের পোস্টটি কপি করে গ্রুপে শেয়ার করুন, অথবা পেজের লিংক শেয়ার করুন।
                 </p>
 
                 <div>
@@ -752,11 +759,17 @@
                     <textarea id="fb-post-preview" rows="9" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 font-normal leading-relaxed focus:outline-none"></textarea>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                     <button onclick="copyFacebookPost()" class="flex-1 py-3 px-4 rounded-xl bg-fb-blue hover:bg-fb-dark text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                         <span data-i18n="copyPostBtn">FB পোস্ট কপি করুন</span>
                     </button>
+                    <button onclick="sharePageOnFacebook()" data-i18n="sharePageBtn" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                        পেজটি শেয়ার করুন
+                    </button>
+                    <a href="https://www.facebook.com/groups/adarsha95" target="_blank" rel="noopener noreferrer" data-i18n="openGroupBtn" class="py-3 px-4 rounded-xl border border-fb-blue text-fb-blue hover:bg-fb-light font-bold text-sm text-center transition">
+                        ফেসবুক গ্রুপ খুলুন
+                    </a>
                     <button onclick="closeShareModal()" data-i18n="doneBtn" class="py-3 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
                         সম্পন্ন
                     </button>
@@ -880,9 +893,11 @@
                 gwPayable: "প্রদেয় পরিমাণ",
                 gwRecipient: "প্রাপক",
                 shareModalTitle: "ফেসবুক গ্রুপে আপডেট শেয়ার করুন",
-                shareModalDesc: "লাইভ তহবিলের হিসাব ও সাম্প্রতিক অবদানকারী বন্ধুদের নামসহ নিচের পোস্টটি কপি করে সরাসরি ফেসবুক গ্রুপে পেস্ট করুন!",
+                shareModalDesc: "নিচের পোস্টটি কপি করে গ্রুপে শেয়ার করুন, অথবা পেজের লিংক শেয়ার করুন।",
                 generatedPostLabel: "তৈরিকৃত ফেসবুক পোস্ট",
                 copyPostBtn: "FB পোস্ট কপি করুন",
+                sharePageBtn: "পেজটি শেয়ার করুন",
+                openGroupBtn: "ফেসবুক গ্রুপ খুলুন",
                 doneBtn: "সম্পন্ন",
                 justNow: "এইমাত্র",
                 mAgo: "মিনিট আগে",
@@ -1042,9 +1057,11 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 gwPayable: "Payable Amount",
                 gwRecipient: "Recipient",
                 shareModalTitle: "Share Update to Facebook Group",
-                shareModalDesc: "Copy this ready-to-post status update featuring live campaign stats and recent group contributor shoutouts, then paste it directly into your Facebook Group!",
+                shareModalDesc: "Copy the generated post to share in the group, or share the page link.",
                 generatedPostLabel: "Generated Facebook Post",
                 copyPostBtn: "Copy Post for FB",
+                sharePageBtn: "Share This Page",
+                openGroupBtn: "Open Facebook Group",
                 doneBtn: "Done",
                 justNow: "Just now",
                 mAgo: "m ago",
@@ -2636,7 +2653,6 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                     `#AdarshaSchoolNarayanganj95 #Batch95 #SaveShahEmran #Narayanganj #Fatulla`;
             }
 
-            document.getElementById("share-group-label").textContent = groupDisplayName;
             document.getElementById("fb-post-preview").value = postText;
 
             const modal = document.getElementById("share-modal");
@@ -2657,6 +2673,14 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
                 text,
                 isBn ? "ফেসবুক গ্রুপ পোস্ট কপি করা হয়েছে! এখন পেস্ট করুন।" : "Facebook Group post copied! Ready to paste."
             );
+        }
+
+        function sharePageOnFacebook() {
+            const pageUrl = window.location.href.startsWith("http")
+                ? window.location.href
+                : "https://groupfund.community/adarsha-school-narayanganj-95";
+            const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+            window.open(shareUrl, "_blank", "noopener,noreferrer");
         }
 
         // --- Utilities ---
@@ -2748,6 +2772,7 @@ Thank you all. May Almighty Allah keep everyone healthy and safe. Ameen.
             openShareModal,
             closeShareModal,
             copyFacebookPost,
+            sharePageOnFacebook,
             selectDonationCurrency,
             selectAmount,
             handleCustomAmount,
